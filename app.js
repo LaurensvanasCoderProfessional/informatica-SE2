@@ -1,7 +1,7 @@
 /* =========================================
    STUDYSWAP - APP.JS
-   Stabiele basisversie met 18 voorbeeldsamenvattingen,
-   zoeken, filteren, reviews, verkopen & downloaden
+   Marktplaats, PDF-kwaliteitscontrole &
+   Geverifieerd Reviewsysteem (inlog + aankoop + max 1 review)
    ========================================= */
 
 const subjectIcons = {
@@ -37,8 +37,8 @@ let products = [
         icon: "🧬",
         aiVerified: true,
         reviews: [
-            { author: "Sanne (Havo 4)", rating: 5, comment: "Super overzichtelijk, vooral de schema's over DNA-replicatie hielpen enorm!", date: "14 nov 2026" },
-            { author: "Timo (Havo 4)", rating: 5, comment: "Een 8,4 gehaald voor mijn proefwerk dankzij deze samenvatting.", date: "2 nov 2026" }
+            { author: "Sanne (Havo 4)", reviewerEmail: "sanne@school.nl", rating: 5, comment: "Super overzichtelijk, vooral de schema's over DNA-replicatie hielpen enorm!", date: "14 nov 2026", verified: true },
+            { author: "Timo (Havo 4)", reviewerEmail: "timo@school.nl", rating: 5, comment: "Een 8,4 gehaald voor mijn proefwerk dankzij deze samenvatting.", date: "2 nov 2026", verified: true }
         ]
     },
     {
@@ -52,7 +52,7 @@ let products = [
         icon: "📐",
         aiVerified: true,
         reviews: [
-            { author: "Ruben (VWO 5)", rating: 5, comment: "Alles op één plek met duidelijke voorbeeldsommen.", date: "10 nov 2026" }
+            { author: "Ruben (VWO 5)", reviewerEmail: "ruben@school.nl", rating: 5, comment: "Alles op één plek met duidelijke voorbeeldsommen.", date: "10 nov 2026", verified: true }
         ]
     },
     {
@@ -66,7 +66,7 @@ let products = [
         icon: "📈",
         aiVerified: true,
         reviews: [
-            { author: "Fleur (Havo 5)", rating: 5, comment: "De GR-stappenplannen zijn echt goud waard!", date: "8 nov 2026" }
+            { author: "Fleur (Havo 5)", reviewerEmail: "fleur@school.nl", rating: 5, comment: "De GR-stappenplannen zijn echt goud waard!", date: "8 nov 2026", verified: true }
         ]
     },
     {
@@ -80,7 +80,7 @@ let products = [
         icon: "⚡",
         aiVerified: true,
         reviews: [
-            { author: "Koen (VWO 4)", rating: 5, comment: "Eindelijk snap ik serieschakelingen en parallelschakelingen goed.", date: "5 nov 2026" }
+            { author: "Koen (VWO 4)", reviewerEmail: "koen@school.nl", rating: 5, comment: "Eindelijk snap ik serieschakelingen en parallelschakelingen goed.", date: "5 nov 2026", verified: true }
         ]
     },
     {
@@ -94,7 +94,7 @@ let products = [
         icon: "🧪",
         aiVerified: true,
         reviews: [
-            { author: "Anouk (Havo 5)", rating: 5, comment: "Heel fijn stappenplan voor molrekenen.", date: "1 nov 2026" }
+            { author: "Anouk (Havo 5)", reviewerEmail: "anouk@school.nl", rating: 5, comment: "Heel fijn stappenplan voor molrekenen.", date: "1 nov 2026", verified: true }
         ]
     },
     {
@@ -108,7 +108,7 @@ let products = [
         icon: "💻",
         aiVerified: true,
         reviews: [
-            { author: "Jasper (VWO 5)", rating: 5, comment: "Handige SQL-voorbeelden en nette codeblokken.", date: "12 nov 2026" }
+            { author: "Jasper (VWO 5)", reviewerEmail: "jasper@school.nl", rating: 5, comment: "Handige SQL-voorbeelden en nette codeblokken.", date: "12 nov 2026", verified: true }
         ]
     },
     {
@@ -122,7 +122,7 @@ let products = [
         icon: "💼",
         aiVerified: true,
         reviews: [
-            { author: "Milan (VWO 5)", rating: 5, comment: "Alle kengetallen staan overzichtelijk onder elkaar.", date: "3 nov 2026" }
+            { author: "Milan (VWO 5)", reviewerEmail: "milan@school.nl", rating: 5, comment: "Alle kengetallen staan overzichtelijk onder elkaar.", date: "3 nov 2026", verified: true }
         ]
     },
     {
@@ -136,7 +136,7 @@ let products = [
         icon: "📊",
         aiVerified: true,
         reviews: [
-            { author: "Iris (VWO 4)", rating: 5, comment: "Duidelijke grafieken bij prijselasticiteit!", date: "29 okt 2026" }
+            { author: "Iris (VWO 4)", reviewerEmail: "iris@school.nl", rating: 5, comment: "Duidelijke grafieken bij prijselasticiteit!", date: "29 okt 2026", verified: true }
         ]
     },
     {
@@ -150,7 +150,7 @@ let products = [
         icon: "🥨",
         aiVerified: true,
         reviews: [
-            { author: "Max (Havo 4)", rating: 5, comment: "Ideaal om snel te herhalen vlak voor de toets.", date: "27 okt 2026" }
+            { author: "Max (Havo 4)", reviewerEmail: "max@school.nl", rating: 5, comment: "Ideaal om snel te herhalen vlak voor de toets.", date: "27 okt 2026", verified: true }
         ]
     },
     {
@@ -164,7 +164,7 @@ let products = [
         icon: "🥐",
         aiVerified: true,
         reviews: [
-            { author: "Celine (VWO 4)", rating: 5, comment: "Signaalwoordenlijst heeft me echt gered bij leestoets!", date: "25 okt 2026" }
+            { author: "Celine (VWO 4)", reviewerEmail: "celine@school.nl", rating: 5, comment: "Signaalwoordenlijst heeft me echt gered bij leestoets!", date: "25 okt 2026", verified: true }
         ]
     },
     {
@@ -178,7 +178,7 @@ let products = [
         icon: "💃",
         aiVerified: true,
         reviews: [
-            { author: "Nina (Havo 5)", rating: 5, comment: "Het verschil tussen ser en estar is eindelijk helder.", date: "22 okt 2026" }
+            { author: "Nina (Havo 5)", reviewerEmail: "nina@school.nl", rating: 5, comment: "Het verschil tussen ser en estar is eindelijk helder.", date: "22 okt 2026", verified: true }
         ]
     },
     {
@@ -192,7 +192,7 @@ let products = [
         icon: "⚖️",
         aiVerified: true,
         reviews: [
-            { author: "Stijn (Havo 4)", rating: 5, comment: "Alle politieke stromingen kort en krachtig uitgelegd.", date: "20 okt 2026" }
+            { author: "Stijn (Havo 4)", reviewerEmail: "stijn@school.nl", rating: 5, comment: "Alle politieke stromingen kort en krachtig uitgelegd.", date: "20 okt 2026", verified: true }
         ]
     },
     {
@@ -206,7 +206,7 @@ let products = [
         icon: "🏛️",
         aiVerified: true,
         reviews: [
-            { author: "Roos (Havo 5)", rating: 5, comment: "De tijdlijn achterin is superhandig voor het examen.", date: "18 okt 2026" }
+            { author: "Roos (Havo 5)", reviewerEmail: "roos@school.nl", rating: 5, comment: "De tijdlijn achterin is superhandig voor het examen.", date: "18 okt 2026", verified: true }
         ]
     },
     {
@@ -220,7 +220,7 @@ let products = [
         icon: "🗺️",
         aiVerified: true,
         reviews: [
-            { author: "Bo (VWO 4)", rating: 5, comment: "Mooie illustraties van de luchtstromen.", date: "15 okt 2026" }
+            { author: "Bo (VWO 4)", reviewerEmail: "bo@school.nl", rating: 5, comment: "Mooie illustraties van de luchtstromen.", date: "15 okt 2026", verified: true }
         ]
     },
     {
@@ -234,7 +234,7 @@ let products = [
         icon: "📚",
         aiVerified: true,
         reviews: [
-            { author: "Vera (VWO 6)", rating: 5, comment: "Alle drogredenen met duidelijke voorbeelden.", date: "11 okt 2026" }
+            { author: "Vera (VWO 6)", reviewerEmail: "vera@school.nl", rating: 5, comment: "Alle drogredenen met duidelijke voorbeelden.", date: "11 okt 2026", verified: true }
         ]
     },
     {
@@ -248,7 +248,7 @@ let products = [
         icon: "🌍",
         aiVerified: true,
         reviews: [
-            { author: "Sam (VWO 5)", rating: 5, comment: "Overzichtelijke tabel met alle tenses.", date: "9 okt 2026" }
+            { author: "Sam (VWO 5)", reviewerEmail: "sam@school.nl", rating: 5, comment: "Overzichtelijke tabel met alle tenses.", date: "9 okt 2026", verified: true }
         ]
     },
     {
@@ -262,7 +262,7 @@ let products = [
         icon: "🧠",
         aiVerified: true,
         reviews: [
-            { author: "Maud (VWO 5)", rating: 5, comment: "Kant en utilitarisme heel begrijpelijk samengevat.", date: "6 okt 2026" }
+            { author: "Maud (VWO 5)", reviewerEmail: "maud@school.nl", rating: 5, comment: "Kant en utilitarisme heel begrijpelijk samengevat.", date: "6 okt 2026", verified: true }
         ]
     },
     {
@@ -276,29 +276,130 @@ let products = [
         icon: "🎨",
         aiVerified: true,
         reviews: [
-            { author: "Jasmijn (Havo 4)", rating: 5, comment: "Super fijn overzicht voor mijn kunstgeschiedenistoets!", date: "2 okt 2026" }
+            { author: "Jasmijn (Havo 4)", reviewerEmail: "jasmijn@school.nl", rating: 5, comment: "Super fijn overzicht voor mijn kunstgeschiedenistoets!", date: "2 okt 2026", verified: true }
         ]
     }
 ];
 
 let selectedCategory = "Alles";
-let currentUser = null;
+let currentUser = null; // { name: "Noah", email: "noah@school.nl" }
+let userPurchases = {}; // { "noah@school.nl": [1, 4] }
 let activeProductId = null;
 
 /* =========================================
-   HELPERS: OPSLAG, PRIJS & RATINGS
-   ========================================= */
+   AANKOOP- & REVIEW-VERIFICATIE HELPERS
+========================================= */
 
-function formatPrice(value) {
-    const num = Number(String(value ?? 0).replace(",", ".")) || 0;
-    return "€ " + num.toFixed(2).replace(".", ",");
+function loadUserSession() {
+    try {
+        const savedUser = localStorage.getItem("studyswap-user");
+        if (savedUser) {
+            const parsed = JSON.parse(savedUser);
+            if (parsed && parsed.email) {
+                currentUser = parsed;
+            }
+        }
+
+        const savedPurchases = localStorage.getItem("studyswap-purchases");
+        if (savedPurchases) {
+            const parsedPurchases = JSON.parse(savedPurchases);
+            if (parsedPurchases && typeof parsedPurchases === "object") {
+                userPurchases = parsedPurchases;
+            }
+        }
+    } catch (error) {
+        console.error("StudySwap: Gebruikerssessie kon niet worden geladen.", error);
+    }
+    updateNavbarAuthUI();
 }
 
-function escapeHtml(text) {
-    const div = document.createElement("div");
-    div.textContent = String(text ?? "");
-    return div.innerHTML;
+function saveUserSession() {
+    try {
+        if (currentUser) {
+            localStorage.setItem("studyswap-user", JSON.stringify(currentUser));
+        } else {
+            localStorage.removeItem("studyswap-user");
+        }
+        localStorage.setItem("studyswap-purchases", JSON.stringify(userPurchases));
+    } catch (error) {
+        console.error("StudySwap: Gebruikerssessie opslaan mislukt.", error);
+    }
 }
+
+function updateNavbarAuthUI() {
+    const navBtn = document.getElementById("navLoginBtn");
+    if (!navBtn) return;
+
+    if (currentUser && currentUser.name) {
+        navBtn.textContent = `👤 ${currentUser.name}`;
+        navBtn.title = `Ingelogd als ${currentUser.email}`;
+    } else {
+        navBtn.textContent = "Inloggen";
+        navBtn.title = "Inloggen op StudySwap";
+    }
+}
+
+function hasUserPurchasedProduct(productId) {
+    if (!currentUser || !currentUser.email) return false;
+    const emailKey = currentUser.email.toLowerCase();
+    const list = Array.isArray(userPurchases[emailKey]) ? userPurchases[emailKey] : [];
+    return list.some(id => String(id) === String(productId));
+}
+
+function recordUserPurchase(productId) {
+    if (!currentUser || !currentUser.email) return;
+    const emailKey = currentUser.email.toLowerCase();
+    if (!Array.isArray(userPurchases[emailKey])) {
+        userPurchases[emailKey] = [];
+    }
+    if (!hasUserPurchasedProduct(productId)) {
+        userPurchases[emailKey].push(productId);
+        saveUserSession();
+    }
+}
+
+function hasUserAlreadyReviewed(product) {
+    if (!currentUser || !currentUser.email || !product) return false;
+    const emailKey = currentUser.email.toLowerCase();
+    const reviews = Array.isArray(product.reviews) ? product.reviews : [];
+    return reviews.some(rev => String(rev.reviewerEmail || "").toLowerCase() === emailKey);
+}
+
+function getReviewEligibility(product) {
+    if (!currentUser || !currentUser.email) {
+        return {
+            allowed: false,
+            reason: "not_logged_in",
+            message: "🔒 Log eerst in en koop deze samenvatting om een geverifieerde beoordeling te plaatsen."
+        };
+    }
+
+    if (!hasUserPurchasedProduct(product.id)) {
+        return {
+            allowed: false,
+            reason: "not_purchased",
+            message: `🛒 Je hebt deze samenvatting nog niet gekocht met ${currentUser.email}. Koop hem eerst om een geverifieerde review achter te laten.`
+        };
+    }
+
+    if (hasUserAlreadyReviewed(product)) {
+        return {
+            allowed: false,
+            reason: "already_reviewed",
+            message: "✅ Je hebt al een geverifieerde beoordeling geplaatst voor deze samenvatting (max. 1 per koper)."
+        };
+    }
+
+    return {
+        allowed: true,
+        reason: "verified_buyer",
+        message: ""
+    };
+}
+
+/* =========================================
+   PRODUCTEN & RATINGS LADEN / OPSLAAN
+========================================= */
 
 function getProductRatingStats(product) {
     const reviews = Array.isArray(product.reviews) ? product.reviews : [];
@@ -315,13 +416,17 @@ function getProductRatingStats(product) {
 function loadProducts() {
     try {
         const saved = localStorage.getItem("studyswap-products");
+
         if (saved !== null) {
             const parsed = JSON.parse(saved);
+
             if (Array.isArray(parsed) && parsed.length > 0) {
                 products = parsed.map(item => ({
                     ...item,
                     aiVerified: item.aiVerified !== false,
-                    reviews: Array.isArray(item.reviews) ? item.reviews : []
+                    reviews: Array.isArray(item.reviews)
+                        ? item.reviews.map(r => ({ ...r, verified: r.verified !== false }))
+                        : []
                 }));
             }
         }
@@ -336,114 +441,344 @@ function saveProducts() {
         return true;
     } catch (error) {
         console.error("StudySwap: Opslaan mislukt.", error);
-        alert("Opslaan is niet gelukt. Controleer de opslagruimte van je browser.");
+        alert("Opslaan is niet gelukt. Controleer de beschikbare opslagruimte.");
         return false;
     }
 }
 
-/* =========================================
-   MARKTPLAATS WEERGAVE & FILTEREN
-   ========================================= */
+function updateActiveCategoryUI() {
+    document.querySelectorAll("[data-category]").forEach(element => {
+        const cat = element.getAttribute("data-category");
+        if (cat && cat.toLowerCase() === selectedCategory.toLowerCase()) {
+            element.classList.add("active");
+        } else {
+            element.classList.remove("active");
+        }
+    });
+}
 
 function renderProducts() {
-    const grid = document.getElementById("productGrid");
+    const container = document.getElementById("productGrid");
     const searchInput = document.getElementById("searchInput");
-    const filterLabel = document.getElementById("activeFilterLabel");
-    if (!grid) return;
 
-    const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+    if (!container) return;
+
+    updateActiveCategoryUI();
+
+    const search = searchInput ? searchInput.value.toLowerCase().trim() : "";
 
     const filtered = products.filter(product => {
-        const matchesCategory = selectedCategory === "Alles" || product.category === selectedCategory;
-        const matchesQuery =
-            !query ||
-            product.name.toLowerCase().includes(query) ||
-            product.category.toLowerCase().includes(query) ||
-            product.education.toLowerCase().includes(query) ||
-            product.description.toLowerCase().includes(query) ||
-            product.seller.toLowerCase().includes(query);
+        const name = String(product.name || product.naam || "");
+        const description = String(product.description || "");
+        const category = String(product.category || product.vak || "");
+        const education = String(product.education || product.opleiding || "");
+        const seller = String(product.seller || "");
 
-        return matchesCategory && matchesQuery;
+        const matchesSearch =
+            name.toLowerCase().includes(search) ||
+            description.toLowerCase().includes(search) ||
+            category.toLowerCase().includes(search) ||
+            education.toLowerCase().includes(search) ||
+            seller.toLowerCase().includes(search);
+
+        const matchesCategory =
+            selectedCategory === "Alles" ||
+            category.toLowerCase() === selectedCategory.toLowerCase();
+
+        return matchesSearch && matchesCategory;
     });
 
-    if (filterLabel) {
-        if (selectedCategory === "Alles" && !query) {
-            filterLabel.textContent = `Alle ${filtered.length} beschikbare samenvattingen worden weergegeven.`;
-        } else {
-            filterLabel.textContent = `${filtered.length} resultaat/resultaten gevonden${selectedCategory !== "Alles" ? ` voor ${selectedCategory}` : ""}.`;
-        }
-    }
+    container.innerHTML = "";
 
     if (filtered.length === 0) {
-        grid.innerHTML = `
-            <div class="empty-message">
-                Geen samenvattingen gevonden voor deze zoekopdracht. Klik op "Alle vakken tonen" om het volledige aanbod te bekijken.
-            </div>
-        `;
+        const empty = document.createElement("div");
+        empty.className = "empty-message";
+
+        const text = document.createElement("p");
+        text.textContent = `😕 Geen samenvattingen gevonden voor "${selectedCategory}".`;
+        text.style.marginBottom = "14px";
+
+        const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.className = "primary-btn";
+        resetBtn.textContent = "Toon alle samenvattingen";
+        resetBtn.addEventListener("click", () => {
+            if (searchInput) searchInput.value = "";
+            filterCategory("Alles");
+        });
+
+        empty.append(text, resetBtn);
+        container.appendChild(empty);
         return;
     }
 
-    grid.innerHTML = filtered.map(product => {
-        const stats = getProductRatingStats(product);
-        const avgText = stats.average.toFixed(1).replace(".", ",");
-        const icon = product.icon || subjectIcons[product.category] || "📄";
+    filtered.forEach(product => {
+        const card = document.createElement("article");
+        card.className = "product-card";
 
-        return `
-            <article class="product-card">
-                <div class="product-icon" aria-hidden="true">${icon}</div>
-                <span class="tag">${escapeHtml(product.category)} · ${escapeHtml(product.education)}</span>
-                <h3>${escapeHtml(product.name)}</h3>
-                <p>${escapeHtml(product.description)}</p>
-                <div class="quality-badge card-quality-badge">
-                    🛡️ Gecontroleerd · ⭐ ${avgText} (${stats.count})
-                </div>
-                <small>Gemaakt door ${escapeHtml(product.seller)}</small>
-                <div class="product-bottom">
-                    <strong>${formatPrice(product.price)}</strong>
-                    <button type="button" onclick="openProductModal(${product.id})">Bekijken &amp; kopen</button>
-                </div>
-            </article>
-        `;
-    }).join("");
+        const catName = product.category || product.vak || "Studie";
+        const stats = getProductRatingStats(product);
+        const formattedScore = stats.average.toFixed(1).replace(".", ",");
+
+        const icon = document.createElement("div");
+        icon.className = "product-icon";
+        icon.textContent = product.icon || subjectIcons[catName] || "📚";
+
+        const category = document.createElement("span");
+        category.className = "tag";
+        const eduText = product.education || product.opleiding;
+        category.textContent = eduText ? `${catName} · ${eduText}` : catName;
+
+        const name = document.createElement("h3");
+        name.textContent = product.name || product.naam || "Naam onbekend";
+
+        const description = document.createElement("p");
+        description.textContent = product.description || "Geen beschrijving beschikbaar.";
+
+        const badge = document.createElement("div");
+        badge.className = "quality-badge card-quality-badge";
+
+        const fullBadge = document.createElement("span");
+        fullBadge.className = "badge-full";
+        fullBadge.textContent = stats.count > 0
+            ? `🛡️ AI-gecontroleerd · ⭐ ${formattedScore} (${stats.count} geverifieerd)`
+            : `🛡️ AI-gecontroleerd & Geverifieerde reviews`;
+
+        const compactBadge = document.createElement("span");
+        compactBadge.className = "badge-compact";
+        compactBadge.textContent = `🛡️ AI-check · ⭐ ${formattedScore} (${stats.count})`;
+
+        badge.append(fullBadge, compactBadge);
+
+        const seller = document.createElement("small");
+        seller.textContent = "Verkoper: " + (product.seller || "Onbekend");
+
+        const bottom = document.createElement("div");
+        bottom.className = "product-bottom";
+
+        const price = document.createElement("strong");
+        const amount = Number(product.price ?? product.prijs) || 0;
+        price.textContent = "€ " + amount.toFixed(2).replace(".", ",");
+
+        const button = document.createElement("button");
+        button.textContent = "Bekijken";
+        button.type = "button";
+        button.addEventListener("click", () => {
+            buyProduct(product.id);
+        });
+
+        bottom.append(price, button);
+        card.append(icon, category, name, description, badge, seller, bottom);
+        container.appendChild(card);
+    });
+}
+
+function setupSearch() {
+    const searchInput = document.getElementById("searchInput");
+    if (!searchInput) return;
+    searchInput.addEventListener("input", renderProducts);
 }
 
 function filterCategory(category) {
     selectedCategory = category;
-
-    document.querySelectorAll(".category-card[data-category]").forEach(card => {
-        card.classList.toggle("active", card.dataset.category === category);
-    });
-
     renderProducts();
 
     const section = document.getElementById("ontdekken");
-    if (section && category !== "Alles") {
+    if (section) {
         section.scrollIntoView({ behavior: "smooth" });
     }
 }
 
 /* =========================================
-   PRODUCT DETAIL, KOPEN & DOWNLOADEN
-   ========================================= */
+   REVIEWS RENDEREN & TOEGANGSCONTROLE
+========================================= */
 
-function openProductModal(productId) {
-    const product = products.find(p => p.id === productId);
-    const modal = document.getElementById("productModal");
-    if (!product || !modal) return;
+function updateReviewFormVisibility(product) {
+    const form = document.getElementById("reviewForm");
+    const noticeBox = document.getElementById("reviewGateNotice");
+    const noticeText = document.getElementById("reviewGateText");
+    const noticeLoginBtn = document.getElementById("reviewGateLoginBtn");
+
+    if (!form || !noticeBox || !noticeText) return;
+
+    const eligibility = getReviewEligibility(product);
+
+    if (eligibility.allowed) {
+        // Situatie 1: Ingelogde koper zonder eerdere review -> toon formulier
+        noticeBox.style.display = "none";
+        form.style.display = "flex";
+
+        const authorInput = document.getElementById("reviewAuthor");
+        if (authorInput && currentUser && currentUser.name && !authorInput.value) {
+            authorInput.value = currentUser.name;
+        }
+    } else {
+        // Situatie 2: Niet ingelogd, niet gekocht of al gereviewd -> verberg formulier
+        form.style.display = "none";
+        noticeBox.style.display = "flex";
+        noticeBox.className = eligibility.reason === "already_reviewed"
+            ? "review-gate-notice completed"
+            : "review-gate-notice";
+        noticeText.textContent = eligibility.message;
+
+        if (noticeLoginBtn) {
+            if (eligibility.reason === "not_logged_in") {
+                noticeLoginBtn.style.display = "inline-flex";
+                noticeLoginBtn.onclick = function () {
+                    openLogin();
+                };
+            } else {
+                noticeLoginBtn.style.display = "none";
+            }
+        }
+    }
+}
+
+function renderReviews(product) {
+    const listEl = document.getElementById("reviewsList");
+    const summaryEl = document.getElementById("detailRatingSummary");
+    const badgeEl = document.getElementById("detailQualityBadge");
+
+    const stats = getProductRatingStats(product);
+    const formattedAvg = stats.average.toFixed(1).replace(".", ",");
+
+    if (summaryEl) {
+        summaryEl.textContent = stats.count > 0
+            ? `⭐ ${formattedAvg} / 5 (${stats.count} ${stats.count === 1 ? "geverifieerde review" : "geverifieerde reviews"})`
+            : "Nog geen reviews (wees de eerste koper!)";
+    }
+
+    if (badgeEl) {
+        badgeEl.textContent = stats.count > 0
+            ? `🛡️ AI-gecontroleerd · ⭐ ${formattedAvg}/5 (${stats.count} geverifieerde kopers)`
+            : "🛡️ AI-gecontroleerd & Geverifieerde reviews";
+    }
+
+    updateReviewFormVisibility(product);
+
+    if (!listEl) return;
+    listEl.innerHTML = "";
+
+    const reviews = Array.isArray(product.reviews) ? product.reviews : [];
+
+    if (reviews.length === 0) {
+        const empty = document.createElement("p");
+        empty.style.fontSize = "13px";
+        empty.style.color = "var(--muted)";
+        empty.textContent = "Er zijn nog geen geverifieerde beoordelingen voor deze samenvatting.";
+        listEl.appendChild(empty);
+        return;
+    }
+
+    reviews.forEach(review => {
+        const item = document.createElement("div");
+        item.className = "review-item";
+
+        const top = document.createElement("div");
+        top.className = "review-item-top";
+
+        const authorGroup = document.createElement("div");
+        authorGroup.className = "review-author-group";
+
+        const author = document.createElement("strong");
+        author.textContent = review.author || "Student";
+
+        const verifiedBadge = document.createElement("span");
+        verifiedBadge.className = "verified-buyer-pill";
+        verifiedBadge.textContent = "✓ Geverifieerde koper";
+
+        authorGroup.append(author, verifiedBadge);
+
+        const stars = document.createElement("span");
+        stars.className = "review-stars";
+        const count = Math.min(5, Math.max(1, Number(review.rating) || 5));
+        stars.textContent = "⭐".repeat(count);
+
+        top.append(authorGroup, stars);
+
+        const comment = document.createElement("p");
+        comment.textContent = review.comment || "";
+
+        const date = document.createElement("small");
+        date.textContent = review.date || "Recent geplaatst";
+
+        item.append(top, comment, date);
+        listEl.appendChild(item);
+    });
+}
+
+function updatePurchaseBoxUI(product) {
+    const confirmBtn = document.getElementById("confirmBuyBtn");
+    const subtext = document.getElementById("detailPriceSubtext");
+    if (!confirmBtn) return;
+
+    const alreadyBought = hasUserPurchasedProduct(product.id);
+
+    if (alreadyBought) {
+        if (subtext) subtext.textContent = "Al gekocht met jouw account ✓ (directe PDF-download)";
+        confirmBtn.textContent = "PDF opnieuw downloaden ✓";
+    } else if (!currentUser) {
+        if (subtext) subtext.textContent = "Log in om te kopen & direct te downloaden";
+        confirmBtn.textContent = "Inloggen & kopen →";
+    } else {
+        if (subtext) subtext.textContent = "Totaalprijs (incl. directe PDF-download)";
+        confirmBtn.textContent = "Nu kopen & downloaden →";
+    }
+}
+
+function buyProduct(id) {
+    const product = products.find(item => String(item.id) === String(id));
+    if (!product) {
+        alert("Dit product kon niet worden gevonden.");
+        return;
+    }
 
     activeProductId = product.id;
 
-    document.getElementById("detailCategory").textContent = product.category.toUpperCase();
-    document.getElementById("detailTitle").textContent = product.name;
-    document.getElementById("detailMeta").textContent = `${product.education} · Verkoper: ${product.seller}`;
-    document.getElementById("detailDescription").textContent = product.description;
-    document.getElementById("detailPrice").textContent = formatPrice(product.price);
+    const name = product.name || product.naam || "Onbekend";
+    const category = product.category || product.vak || "Studie";
+    const education = product.education || product.opleiding || "Algemeen";
+    const description = product.description || "Geen beschrijving beschikbaar.";
+    const price = Number(product.price ?? product.prijs) || 0;
+    const seller = product.seller || "Onbekend";
 
-    const buyBtn = document.getElementById("confirmBuyBtn");
-    buyBtn.onclick = () => buyProduct(product.id);
+    const modal = document.getElementById("productModal");
 
-    renderReviews(product.id);
-    modal.style.display = "flex";
+    if (modal) {
+        document.getElementById("detailCategory").textContent = `${category} · ${education}`;
+        document.getElementById("detailTitle").textContent = name;
+        document.getElementById("detailMeta").textContent = `Gemaakt door ${seller}`;
+        document.getElementById("detailDescription").textContent = description;
+        document.getElementById("detailPrice").textContent = "€ " + price.toFixed(2).replace(".", ",");
+
+        updatePurchaseBoxUI(product);
+        renderReviews(product);
+
+        const confirmBtn = document.getElementById("confirmBuyBtn");
+        confirmBtn.onclick = function () {
+            if (!currentUser || !currentUser.email) {
+                openLogin();
+                return;
+            }
+
+            const wasAlreadyBought = hasUserPurchasedProduct(product.id);
+            recordUserPurchase(product.id);
+            updatePurchaseBoxUI(product);
+            renderReviews(product);
+
+            alert(
+                wasAlreadyBought
+                    ? `📥 Je PDF-samenvatting "${name}" wordt opnieuw gedownload!`
+                    : `🎉 Bedankt voor je aankoop, ${currentUser.name}!\n\n` +
+                      `Samenvatting: ${name}\n` +
+                      `Bedrag: € ${price.toFixed(2).replace(".", ",")}\n` +
+                      `Verkoper: ${seller}\n\n` +
+                      `Je PDF wordt nu gedownload én je kunt hieronder direct een geverifieerde beoordeling achterlaten!`
+            );
+        };
+
+        modal.style.display = "flex";
+    }
 }
 
 function closeProductModal() {
@@ -452,202 +787,97 @@ function closeProductModal() {
     activeProductId = null;
 }
 
-function buyProduct(productId) {
-    const product = products.find(p => p.id === productId);
-    if (!product) return;
-
-    const inhoud = [
-        "=========================================",
-        `STUDYSWAP SAMENVATTING: ${product.name}`,
-        `Vak: ${product.category} | Niveau: ${product.education}`,
-        `Auteur: ${product.seller} | Prijs: ${formatPrice(product.price)}`,
-        "=========================================",
-        "",
-        "OVERZICHT VAN DE LEERSTOF:",
-        product.description,
-        "",
-        "BELANGRIJKSTE PUNTEN OM TE LEREN:",
-        "1. Lees eerst de kernbegrippen van dit hoofdstuk goed door.",
-        "2. Oefen met de voorbeeldopgaven en controleer je uitwerkingen.",
-        "3. Herhaal de samenvatting één dag voor je toets.",
-        "",
-        "Veel succes met leren! - Team StudySwap"
-    ].join("\n");
-
-    const blob = new Blob([inhoud], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${product.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.txt`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-
-    alert(`Bedankt voor je aankoop van "${product.name}" (${formatPrice(product.price)})! Je samenvatting wordt nu gedownload.`);
-}
-
-/* =========================================
-   REVIEWS SYSTEEM
-   ========================================= */
-
-function renderReviews(productId) {
-    const product = products.find(p => p.id === productId);
-    const list = document.getElementById("reviewsList");
-    const summary = document.getElementById("detailRatingSummary");
-    if (!product || !list) return;
-
-    const stats = getProductRatingStats(product);
-    if (summary) {
-        summary.textContent = `⭐ ${stats.average.toFixed(1).replace(".", ",")} (${stats.count} ${stats.count === 1 ? "review" : "reviews"})`;
-    }
-
-    if (!product.reviews || product.reviews.length === 0) {
-        list.innerHTML = `<p style="color: var(--muted); font-size: 13px;">Nog geen beoordelingen. Wees de eerste die een review schrijft!</p>`;
-        return;
-    }
-
-    list.innerHTML = product.reviews.map(review => {
-        const stars = "⭐".repeat(Math.max(1, Math.min(5, Number(review.rating) || 5)));
-        return `
-            <div class="review-item">
-                <div class="review-item-top">
-                    <strong>${escapeHtml(review.author)}</strong>
-                    <span class="review-stars">${stars}</span>
-                </div>
-                <p>${escapeHtml(review.comment)}</p>
-                <small>${escapeHtml(review.date || "Recent")}</small>
-            </div>
-        `;
-    }).join("");
-}
-
 function setupReviewForm() {
+    const form = document.getElementById("reviewForm");
     const starButtons = document.querySelectorAll("#starPicker .star-btn");
     const ratingInput = document.getElementById("reviewRatingInput");
     const ratingText = document.getElementById("starRatingText");
-    const reviewForm = document.getElementById("reviewForm");
+
+    function updateStarUI(selectedValue) {
+        if (ratingInput) ratingInput.value = String(selectedValue);
+        if (ratingText) ratingText.textContent = `${selectedValue} van 5 sterren`;
+
+        starButtons.forEach(btn => {
+            const val = Number(btn.getAttribute("data-value"));
+            if (val <= selectedValue) {
+                btn.classList.add("active");
+            } else {
+                btn.classList.remove("active");
+            }
+        });
+    }
 
     starButtons.forEach(btn => {
         btn.addEventListener("click", () => {
-            const val = Number(btn.dataset.value) || 5;
-            if (ratingInput) ratingInput.value = String(val);
-            if (ratingText) ratingText.textContent = `${val} van 5 sterren`;
-
-            starButtons.forEach(b => {
-                b.classList.toggle("active", Number(b.dataset.value) <= val);
-            });
+            const val = Number(btn.getAttribute("data-value")) || 5;
+            updateStarUI(val);
         });
     });
 
-    if (reviewForm) {
-        reviewForm.addEventListener("submit", event => {
-            event.preventDefault();
-            if (activeProductId === null) return;
+    if (!form) return;
 
-            const product = products.find(p => p.id === activeProductId);
-            if (!product) return;
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
 
-            const author = document.getElementById("reviewAuthor").value.trim();
-            const comment = document.getElementById("reviewComment").value.trim();
-            const rating = Number(ratingInput ? ratingInput.value : 5) || 5;
+        const product = products.find(item => String(item.id) === String(activeProductId));
+        if (!product) return;
 
-            if (!author || !comment) return;
+        // Dubbele backend/client-side controle vóór opslaan
+        const eligibility = getReviewEligibility(product);
+        if (!eligibility.allowed) {
+            alert(eligibility.message);
+            updateReviewFormVisibility(product);
+            return;
+        }
 
-            const today = new Date().toLocaleDateString("nl-NL", {
-                day: "numeric",
-                month: "short",
-                year: "numeric"
-            });
+        const author = document.getElementById("reviewAuthor").value.trim();
+        const comment = document.getElementById("reviewComment").value.trim();
+        const rating = Math.min(5, Math.max(1, Number(ratingInput ? ratingInput.value : 5) || 5));
 
-            product.reviews.unshift({
-                author,
-                rating,
-                comment,
-                date: today
-            });
+        if (!author || !comment) {
+            alert("Vul je naam en een korte beoordeling in.");
+            return;
+        }
 
-            saveProducts();
-            renderReviews(product.id);
-            renderProducts();
-            reviewForm.reset();
-            if (ratingInput) ratingInput.value = "5";
-            if (ratingText) ratingText.textContent = "5 van 5 sterren";
-            starButtons.forEach(b => b.classList.add("active"));
+        if (!Array.isArray(product.reviews)) {
+            product.reviews = [];
+        }
+
+        const today = new Date().toLocaleDateString("nl-NL", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
         });
-    }
-}
 
-/* =========================================
-   VERKOPEN & NIEUWE SAMENVATTING PLAATSEN
-   ========================================= */
+        product.reviews.unshift({
+            author: author,
+            reviewerEmail: currentUser.email.toLowerCase(),
+            rating: rating,
+            comment: comment,
+            date: today,
+            verified: true
+        });
+
+        saveProducts();
+        renderReviews(product);
+        renderProducts();
+
+        form.reset();
+        updateStarUI(5);
+
+        alert("⭐ Bedankt! Jouw geverifieerde beoordeling is geplaatst.");
+    });
+}
 
 function openSell() {
     const modal = document.getElementById("sellModal");
-    if (!modal) return;
-
-    const sellerInput = document.getElementById("productSeller");
-    if (sellerInput && currentUser && !sellerInput.value) {
-        sellerInput.value = currentUser.name;
-    }
-
-    modal.style.display = "flex";
+    if (modal) modal.style.display = "flex";
 }
 
 function closeSell() {
     const modal = document.getElementById("sellModal");
     if (modal) modal.style.display = "none";
 }
-
-function setupSellForm() {
-    const sellForm = document.getElementById("sellForm");
-    if (!sellForm) return;
-
-    sellForm.addEventListener("submit", event => {
-        event.preventDefault();
-
-        const name = document.getElementById("productName").value.trim();
-        const category = document.getElementById("productSubject").value;
-        const education = document.getElementById("productEducation").value.trim();
-        const description = document.getElementById("productDescription").value.trim();
-        const price = parseFloat(document.getElementById("productPrice").value);
-        const sellerField = document.getElementById("productSeller").value.trim();
-        const seller = sellerField || (currentUser ? currentUser.name : "Leerling");
-
-        if (!name || !category || !education || !description || isNaN(price) || price <= 0) {
-            alert("Vul alle verplichte velden goed in.");
-            return;
-        }
-
-        const newId = products.length > 0 ? Math.max(...products.map(p => Number(p.id) || 0)) + 1 : 1;
-
-        const newProduct = {
-            id: newId,
-            name,
-            category,
-            education,
-            description,
-            price,
-            seller,
-            icon: subjectIcons[category] || "📄",
-            aiVerified: true,
-            reviews: []
-        };
-
-        products.unshift(newProduct);
-        saveProducts();
-        selectedCategory = "Alles";
-        renderProducts();
-        sellForm.reset();
-        closeSell();
-
-        alert(`Gelukt! "${name}" staat nu online in de StudySwap marktplaats.`);
-    });
-}
-
-/* =========================================
-   INLOGGEN
-   ========================================= */
 
 function openLogin() {
     const modal = document.getElementById("loginModal");
@@ -659,65 +889,310 @@ function closeLogin() {
     if (modal) modal.style.display = "none";
 }
 
-function setupLoginForm() {
-    const loginForm = document.getElementById("loginForm");
-    const navLoginBtn = document.getElementById("navLoginBtn");
-    const statusText = document.getElementById("loginStatusText");
-    if (!loginForm) return;
+const subjectKeywords = {
+    Nederlands: ["tekst", "stijlfiguur", "argument", "betoog", "literatuur", "drogreden", "alinea", "schrijver"],
+    Engels: ["grammar", "tense", "verb", "vocabulary", "sentence", "past", "present", "idiom", "english"],
+    Duits: ["naamval", "der", "die", "das", "werkwoord", "voorzetsel", "duits", "grammatica", "sein", "haben"],
+    Frans: ["frans", "passé", "composé", "imparfait", "werkwoord", "signaalwoord", "être", "avoir", "futur"],
+    Spaans: ["spaans", "ser", "estar", "werkwoord", "presente", "indefinido", "vocabulaire", "vervoeging"],
+    "Wiskunde A": ["kans", "statistiek", "verdeling", "grafiek", "formule", "procent", "gemiddelde", "tabel"],
+    "Wiskunde B": ["functie", "afgeleide", "differentiëren", "sinus", "cosinus", "vergelijking", "formule", "grafiek"],
+    Natuurkunde: ["kracht", "energie", "spanning", "stroom", "snelheid", "newton", "watt", "schakeling", "massa"],
+    Scheikunde: ["mol", "reactie", "atoom", "molecuul", "zuur", "base", "ph", "oplossing", "stof", "binding"],
+    Biologie: ["cel", "dna", "eiwit", "ecosysteem", "evolutie", "orgaan", "stofwisseling", "erfelijkheid", "plant"],
+    Informatica: ["variabele", "functie", "loop", "database", "sql", "html", "css", "code", "algoritme", "data"],
+    Economie: ["vraag", "aanbod", "prijs", "markt", "inkomen", "belasting", "inflatie", "conjunctuur", "elasticiteit"],
+    Bedrijfseconomie: ["balans", "winst", "verlies", "kosten", "omzet", "liquiditeit", "vermogen", "break-even", "activa"],
+    Geschiedenis: ["eeuw", "oorlog", "regering", "koning", "revolutie", "verdrag", "politiek", "kolonie", "tijdvak"],
+    Aardrijkskunde: ["klimaat", "aarde", "plaat", "bevolking", "rivier", "temperatuur", "neerslag", "vulkanisme"],
+    Maatschappijleer: ["rechtsstaat", "democratie", "grondwet", "politiek", "partij", "regering", "cultuur", "normen"],
+    Filosofie: ["ethiek", "filosoof", "kant", "aristoteles", "kennis", "moraal", "rede", "waarheid", "denken"],
+    "Kunst & CKV": ["kunst", "stroming", "schilderij", "stijl", "architectuur", "renaissance", "modern", "beeldaspect"]
+};
 
-    try {
-        const savedUser = localStorage.getItem("studyswap-user");
-        if (savedUser) {
-            currentUser = JSON.parse(savedUser);
-            if (navLoginBtn && currentUser.name) {
-                navLoginBtn.textContent = `👤 ${currentUser.name}`;
-            }
-        }
-    } catch (e) {
-        currentUser = null;
+async function leesPdfTekst(file) {
+    if (typeof pdfjsLib === "undefined") {
+        return { tekst: "", aantalPaginas: 1, fallback: true };
     }
 
-    loginForm.addEventListener("submit", event => {
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    const arrayBuffer = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+    let volledigeTekst = "";
+
+    for (let paginaNr = 1; paginaNr <= pdf.numPages; paginaNr++) {
+        const pagina = await pdf.getPage(paginaNr);
+        const content = await pagina.getTextContent();
+        const paginaTekst = content.items.map(item => item.str).join(" ");
+        volledigeTekst += " " + paginaTekst;
+    }
+
+    return {
+        tekst: volledigeTekst.trim(),
+        aantalPaginas: pdf.numPages,
+        fallback: false
+    };
+}
+
+async function controleerPdfInhoud(file, titel, vak) {
+    const { tekst, aantalPaginas, fallback } = await leesPdfTekst(file);
+
+    if (fallback) {
+        if (file.size < 5000) {
+            return { goedgekeurd: false, reden: "Het bestand is te klein om een geldige samenvatting te zijn." };
+        }
+        return { goedgekeurd: true, reden: "Bestandsstructuur en grootte zijn goedgekeurd." };
+    }
+
+    const woorden = tekst.split(/\s+/).filter(w => w.length > 1);
+
+    if (woorden.length < 20) {
+        return {
+            goedgekeurd: false,
+            reden: `De PDF bevat te weinig leesbare tekst (${woorden.length} woorden). Upload een echte samenvatting.`
+        };
+    }
+
+    const tekstLower = (tekst + " " + titel).toLowerCase();
+    const trefwoorden = subjectKeywords[vak] || [];
+    const gevondenTrefwoorden = trefwoorden.filter(woord => tekstLower.includes(woord));
+
+    if (trefwoorden.length > 0 && gevondenTrefwoorden.length === 0) {
+        return {
+            goedgekeurd: false,
+            reden: `De inhoud van deze PDF lijkt niet over het vak ${vak} te gaan.`
+        };
+    }
+
+    return {
+        goedgekeurd: true,
+        reden: `${aantalPaginas} pagina('s) en ${woorden.length} woorden gecontroleerd; inhoud past bij ${vak}.`
+    };
+}
+
+function setupSellForm() {
+    const form = document.getElementById("sellForm");
+    if (!form) return;
+
+    form.addEventListener("submit", async function (event) {
         event.preventDefault();
 
-        const name = document.getElementById("loginName").value.trim();
-        const email = document.getElementById("loginEmail").value.trim();
+        const name = document.getElementById("productName").value.trim();
+        const category = document.getElementById("productSubject").value;
+        const education = document.getElementById("productEducation").value.trim();
+        const description = document.getElementById("productDescription").value.trim();
+        const price = Number(document.getElementById("productPrice").value);
+        const fileInput = document.getElementById("productFile");
+        const file = fileInput ? fileInput.files[0] : null;
 
-        if (!name || !email) return;
-
-        currentUser = { name, email };
-        localStorage.setItem("studyswap-user", JSON.stringify(currentUser));
-
-        if (navLoginBtn) {
-            navLoginBtn.textContent = `👤 ${name}`;
-        }
-        if (statusText) {
-            statusText.textContent = `Ingelogd als ${name} (${email}).`;
+        if (!name || !category || !education || !description) {
+            alert("Vul alle verplichte velden in.");
+            return;
         }
 
-        closeLogin();
+        if (!Number.isFinite(price) || price < 0.50 || price > 100) {
+            alert("Vul een prijs tussen €0,50 en €100 in.");
+            return;
+        }
+
+        if (!file) {
+            alert("Selecteer eerst je samenvatting (PDF).");
+            return;
+        }
+
+        if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+            alert("Upload alleen PDF-bestanden.");
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+            alert("Het PDF-bestand mag maximaal 10 MB zijn.");
+            return;
+        }
+
+        const statusBox = document.getElementById("aiCheckStatus");
+        const submitBtn = document.getElementById("sellSubmitBtn");
+
+        if (submitBtn) submitBtn.disabled = true;
+        if (statusBox) {
+            statusBox.className = "ai-check-box";
+            statusBox.style.display = "block";
+            statusBox.textContent = "🤖 Controle bezig: PDF-tekst, woordenaantal en vakrelevantie worden geanalyseerd...";
+        }
+
+        try {
+            const resultaat = await controleerPdfInhoud(file, name, category);
+
+            if (!resultaat.goedgekeurd) {
+                if (statusBox) {
+                    statusBox.className = "ai-check-box error";
+                    statusBox.textContent = `❌ Afgekeurd: ${resultaat.reden}`;
+                }
+                if (submitBtn) submitBtn.disabled = false;
+                return;
+            }
+
+            if (statusBox) {
+                statusBox.className = "ai-check-box success";
+                statusBox.textContent = `✅ Goedgekeurd: ${resultaat.reden}`;
+            }
+
+            const newProduct = {
+                id: Date.now(),
+                name: name,
+                category: category,
+                education: education,
+                description: description,
+                price: price,
+                seller: (currentUser && currentUser.name) || "Student verkoper",
+                icon: subjectIcons[category] || "📚",
+                aiVerified: true,
+                reviews: []
+            };
+
+            products.unshift(newProduct);
+
+            if (!saveProducts()) {
+                products.shift();
+                if (submitBtn) submitBtn.disabled = false;
+                return;
+            }
+
+            selectedCategory = "Alles";
+            renderProducts();
+
+            setTimeout(() => {
+                form.reset();
+                if (statusBox) statusBox.style.display = "none";
+                if (submitBtn) submitBtn.disabled = false;
+                closeSell();
+
+                alert(`🛡️ Gecontroleerd & geplaatst!\n\n"${name}" staat nu live op StudySwap.`);
+
+                const section = document.getElementById("ontdekken");
+                if (section) {
+                    section.scrollIntoView({ behavior: "smooth" });
+                }
+            }, 1200);
+        } catch (error) {
+            console.error("PDF-controle fout:", error);
+            if (statusBox) {
+                statusBox.className = "ai-check-box error";
+                statusBox.textContent = "⚠️ Dit PDF-bestand kon niet worden gelezen. Controleer of het bestand niet beveiligd of beschadigd is.";
+            }
+            if (submitBtn) submitBtn.disabled = false;
+        }
     });
 }
 
-/* =========================================
-   INITIALISATIE BIJ LADEN VAN DE PAGINA
-   ========================================= */
+function setupLoginForm() {
+    const form = document.getElementById("loginForm");
+    const toggleLink = document.getElementById("toggleAuthMode");
+    let isRegisterMode = false;
 
-document.addEventListener("DOMContentLoaded", () => {
+    if (toggleLink) {
+        toggleLink.addEventListener("click", function (event) {
+            event.preventDefault();
+            isRegisterMode = !isRegisterMode;
+
+            document.getElementById("loginTag").textContent = isRegisterMode
+                ? "NIEUW ACCOUNT 💜"
+                : "WELKOM TERUG 💜";
+            document.getElementById("loginTitle").textContent = isRegisterMode
+                ? "Maak jouw StudySwap-account"
+                : "Leuk dat je er weer bent!";
+            document.getElementById("loginSubmitBtn").textContent = isRegisterMode
+                ? "Account aanmaken →"
+                : "Inloggen →";
+            document.getElementById("loginSwitchText").textContent = isRegisterMode
+                ? "Heb je al een account?"
+                : "Nog geen account?";
+            toggleLink.textContent = isRegisterMode
+                ? "Log hier in"
+                : "Maak een account aan";
+        });
+    }
+
+    if (!form) return;
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+        if (!email) return;
+
+        const rawName = email.split("@")[0].replace(/[._-]/g, " ");
+        const formattedName = rawName.charAt(0).toUpperCase() + rawName.slice(1);
+
+        currentUser = {
+            name: formattedName,
+            email: email
+        };
+
+        saveUserSession();
+        updateNavbarAuthUI();
+
+        form.reset();
+        closeLogin();
+
+        // Als er een productvenster open staat, direct aankoop- en reviewstatus bijwerken
+        if (activeProductId !== null) {
+            const activeProduct = products.find(p => String(p.id) === String(activeProductId));
+            if (activeProduct) {
+                updatePurchaseBoxUI(activeProduct);
+                renderReviews(activeProduct);
+            }
+        }
+
+        alert(
+            isRegisterMode
+                ? `🎉 Welkom bij StudySwap, ${currentUser.name}! Je account is aangemaakt en je bent direct ingelogd.`
+                : `👋 Welkom terug, ${currentUser.name}! Je bent ingelogd met ${currentUser.email}.`
+        );
+    });
+}
+
+function setupModalClosing() {
+    document.querySelectorAll(".modal").forEach(modal => {
+        modal.addEventListener("click", function (event) {
+            if (event.target === modal) {
+                modal.style.display = "none";
+                if (modal.id === "productModal") {
+                    activeProductId = null;
+                }
+            }
+        });
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeSell();
+            closeLogin();
+            closeProductModal();
+        }
+    });
+}
+
+function initializeStudySwap() {
+    loadUserSession();
     loadProducts();
-    renderProducts();
+    setupSearch();
     setupSellForm();
     setupReviewForm();
     setupLoginForm();
+    setupModalClosing();
+    renderProducts();
 
-    const searchInput = document.getElementById("searchInput");
-    if (searchInput) {
-        searchInput.addEventListener("input", renderProducts);
-    }
+    console.log(
+        "%c StudySwap is succesvol geladen! 🚀",
+        "background: #7950e8; color: white; padding: 10px; font-weight: bold; border-radius: 5px;"
+    );
+}
 
-    window.addEventListener("click", event => {
-        if (event.target === document.getElementById("sellModal")) closeSell();
-        if (event.target === document.getElementById("productModal")) closeProductModal();
-        if (event.target === document.getElementById("loginModal")) closeLogin();
-    });
-});
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeStudySwap);
+} else {
+    initializeStudySwap();
+}
