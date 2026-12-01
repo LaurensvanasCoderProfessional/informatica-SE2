@@ -11,6 +11,7 @@ console.assert(typeof loadProducts === "function", "❌ Laadfunctie bestaat niet
 console.assert(typeof renderReviews === "function", "❌ Reviewweergave bestaat niet");
 console.assert(typeof getReviewEligibility === "function", "❌ Review-verificatiefunctie bestaat niet");
 console.assert(typeof hasUserPurchasedProduct === "function", "❌ Aankoopcontrole bestaat niet");
+console.assert(typeof postSamenvattingRating === "function", "❌ API-koppeling POST /api/samenvattingen/{id}/ratings ontbreekt");
 
 console.assert(Array.isArray(products), "❌ Producten moeten een array zijn");
 console.assert(products.length > 0, "❌ Er zijn geen producten beschikbaar");
