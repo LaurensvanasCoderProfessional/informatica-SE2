@@ -1,6 +1,6 @@
 /* =========================================
    STUDYSWAP - BEHEER
-   Productoverzicht, reviews en statistieken
+   Productoverzicht, geverifieerde reviews en statistieken
    ========================================= */
 
 function beheerOverzicht() {
@@ -43,7 +43,7 @@ function beheerOverzicht() {
         { Onderdeel: "Aantal producten", Waarde: totaalProducten },
         { Onderdeel: "Totale productwaarde", Waarde: "€ " + totaalPrijs.toFixed(2).replace(".", ",") },
         { Onderdeel: "Gemiddelde prijs", Waarde: "€ " + gemiddeldePrijs.toFixed(2).replace(".", ",") },
-        { Onderdeel: "Totaal aantal reviews", Waarde: totaalReviews }
+        { Onderdeel: "Geverifieerde reviews", Waarde: totaalReviews }
     ]);
 
     if (producten.length === 0) {
@@ -64,7 +64,7 @@ function beheerOverzicht() {
             Vak: product.category || product.vak || "Niet ingesteld",
             Opleiding: product.education || product.opleiding || "Niet ingesteld",
             AI_Check: product.aiVerified !== false ? "Goedgekeurd" : "In wachtrij",
-            Rating: `⭐ ${gemRating} (${reviews.length})`
+            Rating: `⭐ ${gemRating} (${reviews.length} geverifieerd)`
         };
     });
 
