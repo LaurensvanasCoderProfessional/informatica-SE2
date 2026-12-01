@@ -4,7 +4,499 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StudySwap | Slimmer studeren, samen verder</title>
+    <meta name="description" content="Ontd<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySwap | Slimmer studeren, samen verder</title>
     <meta name="description" content="Ontdek, koop en verkoop samenvattingen op StudySwap. Deel je kennis en help andere leerlingen slimmer studeren.">
+    <meta name="theme-color" content="#7950e8">
+    <meta name="color-scheme" content="light">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =====================================
+     NAVIGATIE
+===================================== -->
+<header class="navbar">
+    <a href="#home" class="logo" aria-label="StudySwap - Home">
+        <span class="logo-icon" aria-hidden="true">S</span>
+        <span>StudySwap</span>
+    </a>
+
+    <nav aria-label="Hoofdnavigatie">
+        <a href="#home">Home</a>
+        <a href="#wat-is-het">Over ons</a>
+        <a href="#ontdekken">Ontdekken</a>
+        <a href="#verdienmodellen">Verdienmodellen</a>
+        <a href="#verkopen">Verkopen</a>
+    </nav>
+
+    <div class="navbar-actions">
+        <button class="login-btn" id="navLoginBtn" type="button" onclick="openLogin()" aria-label="Inloggen op StudySwap">
+            Inloggen
+        </button>
+    </div>
+</header>
+
+<!-- =====================================
+     HERO - STARTPAGINA
+===================================== -->
+<section class="hero" id="home" aria-labelledby="hero-title">
+    <div class="hero-content">
+        <span class="tag">✨ HET PLATFORM VOOR SLIMMER STUDEREN</span>
+
+        <h1 id="hero-title">Samen slimmer. <span>Samen succesvoller.</span></h1>
+
+        <p>Vind handige samenvattingen van andere leerlingen, bespaar tijd tijdens het studeren en verdien geld met jouw eigen studiemateriaal.</p>
+
+        <div class="hero-buttons">
+            <a href="#ontdekken" class="primary-btn">Ontdek samenvattingen →</a>
+            <button type="button" class="secondary-btn" onclick="openSell()">Verkoop jouw samenvatting</button>
+        </div>
+
+        <div class="hero-benefits">
+            <span>✓ Eenvoudig zoeken</span>
+            <span>✓ Gemaakt door leerlingen</span>
+            <span>✓ Geverifieerde reviews</span>
+        </div>
+
+        <div class="quality-guarantee" role="note">
+            <span class="quality-guarantee-icon" aria-hidden="true">🛡️</span>
+            <p>
+                <strong>100% Kwaliteitsgarantie:</strong> Elke samenvatting is AI-gecontroleerd vóór publicatie &amp; bij een kapot of verkeerd bestand krijg je binnen 7 dagen je geld terug.
+            </p>
+        </div>
+    </div>
+
+    <div class="hero-decoration" aria-label="Voorbeelden van samenvattingen">
+        <div class="hero-card" onclick="filterCategory('Biologie')" style="cursor: pointer;">
+            <div class="document-icon" aria-hidden="true">PDF</div>
+            <div>
+                <strong>Biologie samenvatting</strong>
+                <p>Havo 4 · Biologie</p>
+                <span class="hero-mini-badge">🛡️ AI-gecontroleerd ⭐⭐⭐⭐⭐</span>
+            </div>
+            <span class="document-price">€ 3,99</span>
+        </div>
+        <div class="hero-card second-card" onclick="filterCategory('Wiskunde B')" style="cursor: pointer;">
+            <div class="document-icon purple-icon" aria-hidden="true">PDF</div>
+            <div>
+                <strong>Wiskunde B Formuleblad</strong>
+                <p>VWO 5 · Wiskunde B</p>
+                <span class="hero-mini-badge">🛡️ AI-gecontroleerd ⭐⭐⭐⭐⭐</span>
+            </div>
+            <span class="document-price">€ 4,50</span>
+        </div>
+    </div>
+</section>
+
+<main>
+
+<!-- =====================================
+     OVER ONS
+===================================== -->
+<section class="about-section" id="wat-is-het">
+    <div class="section-heading about-heading">
+        <span class="section-tag">WAT IS STUDYSWAP?</span>
+        <h2>Jouw digitale kluis voor betere cijfers</h2>
+        <p>
+            StudySwap is dé veilige marktplaats waar scholieren en studenten studiemateriaal uitwisselen.
+            Of je nu uren hebt gezwoegd op de perfecte geschiedenissamenvatting en hier iets aan wilt verdienen,
+            of last-minute op zoek bent naar de beste wiskunde-uitleg voor je tentamen: wij brengen vraag en aanbod
+            samen zodat iedereen efficiënter kan leren.
+        </p>
+    </div>
+</section>
+
+<!-- =====================================
+     MARKTPLAATS
+===================================== -->
+<section class="products-section" id="ontdekken">
+    <div class="product-heading">
+        <div class="section-heading">
+            <span class="section-label">DE STUDYSWAP MARKTPLAATS</span>
+            <h2>Ontdek jouw volgende samenvatting 💜</h2>
+            <p>Filter op vak of zoek direct op onderwerp, niveau of verkoper.</p>
+            <div class="quality-badge marketplace-badge">
+                🛡️ AI-gecontroleerd &amp; Geverifieerde koper-reviews ⭐⭐⭐⭐⭐
+            </div>
+        </div>
+        <div class="search-wrapper">
+            <label for="searchInput" class="visually-hidden">Zoek samenvattingen</label>
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="searchInput" placeholder="Zoek op vak of samenvatting..." autocomplete="off">
+        </div>
+    </div>
+
+    <!-- Compacte vakken-filterbalk -->
+    <div class="filter-pills" id="filterPills" role="group" aria-label="Filter op vak">
+        <button type="button" class="filter-pill active" data-category="Alles" onclick="filterCategory('Alles')">Alles</button>
+        <button type="button" class="filter-pill" data-category="Nederlands" onclick="filterCategory('Nederlands')">📚 Nederlands</button>
+        <button type="button" class="filter-pill" data-category="Engels" onclick="filterCategory('Engels')">🌍 Engels</button>
+        <button type="button" class="filter-pill" data-category="Duits" onclick="filterCategory('Duits')">🥨 Duits</button>
+        <button type="button" class="filter-pill" data-category="Frans" onclick="filterCategory('Frans')">🥐 Frans</button>
+        <button type="button" class="filter-pill" data-category="Spaans" onclick="filterCategory('Spaans')">💃 Spaans</button>
+        <button type="button" class="filter-pill" data-category="Wiskunde A" onclick="filterCategory('Wiskunde A')">📈 Wiskunde A</button>
+        <button type="button" class="filter-pill" data-category="Wiskunde B" onclick="filterCategory('Wiskunde B')">📐 Wiskunde B</button>
+        <button type="button" class="filter-pill" data-category="Natuurkunde" onclick="filterCategory('Natuurkunde')">⚡ Natuurkunde</button>
+        <button type="button" class="filter-pill" data-category="Scheikunde" onclick="filterCategory('Scheikunde')">🧪 Scheikunde</button>
+        <button type="button" class="filter-pill" data-category="Biologie" onclick="filterCategory('Biologie')">🧬 Biologie</button>
+        <button type="button" class="filter-pill" data-category="Informatica" onclick="filterCategory('Informatica')">💻 Informatica</button>
+        <button type="button" class="filter-pill" data-category="Economie" onclick="filterCategory('Economie')">📊 Economie</button>
+        <button type="button" class="filter-pill" data-category="Bedrijfseconomie" onclick="filterCategory('Bedrijfseconomie')">💼 Bedrijfseconomie</button>
+        <button type="button" class="filter-pill" data-category="Geschiedenis" onclick="filterCategory('Geschiedenis')">🏛️ Geschiedenis</button>
+        <button type="button" class="filter-pill" data-category="Aardrijkskunde" onclick="filterCategory('Aardrijkskunde')">🗺️ Aardrijkskunde</button>
+        <button type="button" class="filter-pill" data-category="Maatschappijleer" onclick="filterCategory('Maatschappijleer')">⚖️ Maatschappijleer</button>
+        <button type="button" class="filter-pill" data-category="Filosofie" onclick="filterCategory('Filosofie')">🧠 Filosofie</button>
+        <button type="button" class="filter-pill" data-category="Kunst & CKV" onclick="filterCategory('Kunst & CKV')">🎨 Kunst &amp; CKV</button>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+        <!-- Gegenereerd door app.js -->
+    </div>
+</section>
+
+<!-- =====================================
+     VERDIENMODELLEN
+===================================== -->
+<section class="revenue-section" id="verdienmodellen">
+    <div class="section-heading revenue-heading">
+        <span class="section-tag">BUSINESS MODEL</span>
+        <h2>Hoe wij het platform draaiende houden</h2>
+        <p>Transparantie vinden we belangrijk. Dit zijn de 3 manieren waarop StudySwap inkomsten genereert.</p>
+    </div>
+
+    <div class="categories-grid">
+        <div class="category-card">
+            <span class="category-icon">1️⃣</span>
+            <strong>Commissie per verkoop</strong>
+            <span>
+                Voor elke samenvatting die wordt verkocht, rekenen wij een kleine servicekosten-commissie (15%).
+                De rest van de winst gaat direct naar de leerling die de samenvatting heeft gemaakt.
+            </span>
+        </div>
+
+        <div class="category-card">
+            <span class="category-icon">2️⃣</span>
+            <strong>StudySwap Premium</strong>
+            <span>
+                Een maandelijks abonnement voor grootverbruikers. Voor een vast bedrag per maand kunnen leerlingen
+                onbeperkt samenvattingen downloaden, zonder los af te hoeven rekenen.
+            </span>
+        </div>
+
+        <div class="category-card">
+            <span class="category-icon">3️⃣</span>
+            <strong>Promotie Opties</strong>
+            <span>
+                Verkopers kunnen tegen een kleine eenmalige betaling hun samenvatting een 'boost' geven.
+                Hierdoor verschijnt hun document een week lang bovenaan in de zoekresultaten.
+            </span>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================
+     VERKOOPSECTIE
+===================================== -->
+<section class="sell-section" id="verkopen">
+    <div class="sell-content">
+        <span class="section-label">DEEL JOUW KENNIS</span>
+        <h2>Maak van jouw samenvattingen <span>iets waardevols. 💜</span></h2>
+        <p>Heb jij goede samenvattingen gemaakt? Help andere leerlingen met studeren en verdien tegelijkertijd een leuk zakcentje.</p>
+
+        <div class="sell-benefits">
+            <div class="sell-benefit">
+                <span>📚</span>
+                <div>
+                    <strong>Deel jouw kennis</strong>
+                    <p>Help andere leerlingen met jouw werk.</p>
+                </div>
+            </div>
+            <div class="sell-benefit">
+                <span>💸</span>
+                <div>
+                    <strong>Verdien geld</strong>
+                    <p>Bepaal zelf de prijs van jouw samenvatting.</p>
+                </div>
+            </div>
+            <div class="sell-benefit">
+                <span>🛡️</span>
+                <div>
+                    <strong>Eerlijke reputatie</strong>
+                    <p>Alleen echte kopers kunnen jouw samenvatting beoordelen.</p>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" class="secondary-btn" onclick="openSell()">
+            + Samenvatting uploaden &amp; verkopen →
+        </button>
+    </div>
+
+    <div class="sell-visual" aria-hidden="true">
+        <div class="sell-illustration">
+            <span>📄</span>
+            <strong>Jouw samenvatting</strong>
+            <span class="sell-coin">🛡️ AI-gecontroleerd · € € €</span>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- =====================================
+     VERKOOP MODAL (#sellModal)
+===================================== -->
+<div class="modal" id="sellModal" role="dialog" aria-modal="true" aria-labelledby="sellTitle">
+    <div class="modal-content">
+        <button class="close" onclick="closeSell()" type="button" aria-label="Verkoopvenster sluiten">✕</button>
+        <span class="tag">SAMENVATTING PLAATSEN 💜</span>
+        <h2 id="sellTitle">Verkoop jouw samenvatting</h2>
+        <p>Elke upload wordt vóór publicatie automatisch gecontroleerd op woordenaantal, leesbaarheid en vakrelevantie.</p>
+
+        <form id="sellForm">
+            <label for="productName">Titel van de samenvatting</label>
+            <input type="text" id="productName" name="productName" placeholder="Bijv. Biologie Hoofdstuk 1 t/m 4" required>
+
+            <label for="productSubject">Vak</label>
+            <select id="productSubject" name="productSubject" required>
+                <option value="">Kies een vak...</option>
+                <optgroup label="Talen">
+                    <option value="Nederlands">Nederlands</option>
+                    <option value="Engels">Engels</option>
+                    <option value="Duits">Duits</option>
+                    <option value="Frans">Frans</option>
+                    <option value="Spaans">Spaans</option>
+                </optgroup>
+                <optgroup label="Exact &amp; Natuur">
+                    <option value="Wiskunde A">Wiskunde A</option>
+                    <option value="Wiskunde B">Wiskunde B</option>
+                    <option value="Natuurkunde">Natuurkunde</option>
+                    <option value="Scheikunde">Scheikunde</option>
+                    <option value="Biologie">Biologie</option>
+                    <option value="Informatica">Informatica</option>
+                </optgroup>
+                <optgroup label="Economie &amp; Maatschappij">
+                    <option value="Economie">Economie</option>
+                    <option value="Bedrijfseconomie">Bedrijfseconomie</option>
+                    <option value="Geschiedenis">Geschiedenis</option>
+                    <option value="Aardrijkskunde">Aardrijkskunde</option>
+                    <option value="Maatschappijleer">Maatschappijleer</option>
+                    <option value="Filosofie">Filosofie</option>
+                </optgroup>
+                <optgroup label="Cultuur">
+                    <option value="Kunst & CKV">Kunst &amp; CKV</option>
+                </optgroup>
+            </select>
+
+            <label for="productEducation">Opleiding &amp; Niveau</label>
+            <input type="text" id="productEducation" name="productEducation" placeholder="Bijv. Havo 4, VWO 5 of HBO" required>
+
+            <label for="productDescription">Korte beschrijving</label>
+            <textarea id="productDescription" name="productDescription" placeholder="Wat staat er in jouw samenvatting?" required></textarea>
+
+            <label for="productPrice">Prijs in euro's (€0,50 – €100)</label>
+            <input type="number" id="productPrice" name="productPrice" step="0.01" min="0.50" max="100" placeholder="3.50" required>
+
+            <label for="productFile">PDF-bestand (max. 10 MB)</label>
+            <input type="file" id="productFile" name="productFile" accept=".pdf,application/pdf" required>
+
+            <div class="ai-check-box" id="aiCheckStatus" style="display: none;" role="status" aria-live="polite"></div>
+
+            <button type="submit" class="primary-btn submit-btn" id="sellSubmitBtn">Controleer &amp; plaats samenvatting →</button>
+        </form>
+    </div>
+</div>
+
+<!-- =====================================
+     PRODUCT DETAIL, KOPEN & GEVERIFIEERDE REVIEWS MODAL (#productModal)
+===================================== -->
+<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-content modal-large">
+        <button class="close" onclick="closeProductModal()" type="button" aria-label="Productvenster sluiten">✕</button>
+        <span class="tag" id="detailCategory">VAK</span>
+        <h2 id="detailTitle">Productnaam</h2>
+        <p id="detailMeta" style="font-weight: 600; color: var(--purple-dark); margin-bottom: 10px;">Niveau · Verkoper</p>
+
+        <div class="quality-badge modal-quality-badge" id="detailQualityBadge">
+            🛡️ AI-gecontroleerd &amp; Geverifieerde reviews ⭐⭐⭐⭐⭐
+        </div>
+
+        <p id="detailDescription" style="margin-bottom: 18px;">Beschrijving van de samenvatting.</p>
+
+        <div class="product-detail-box">
+            <div>
+                <small id="detailPriceSubtext" style="color: var(--muted); display: block;">Totaalprijs (incl. directe PDF-download)</small>
+                <strong id="detailPrice" style="font-size: 24px; color: var(--purple-dark);">€ 0,00</strong>
+            </div>
+            <button type="button" class="primary-btn" id="confirmBuyBtn">Nu kopen &amp; downloaden →</button>
+        </div>
+
+        <!-- Meldpunt knop voor kopers (Kwaliteitsprotocol) -->
+        <div class="report-trigger-bar" id="reportProblemBar" style="display: none;">
+            <span>Is het bestand beschadigd of klopt de inhoud niet?</span>
+            <button type="button" class="report-link-btn" onclick="openReportModal()">
+                🚩 Probleem melden bij Chef Kwaliteit
+            </button>
+        </div>
+
+        <!-- GEVERIFIEERDE REVIEWS SECTIE -->
+        <div class="reviews-section" id="reviewsSection">
+            <div class="reviews-header">
+                <h3>Geverifieerde beoordelingen</h3>
+                <span class="reviews-summary" id="detailRatingSummary">⭐ 5,0 (0 reviews)</span>
+            </div>
+
+            <div class="reviews-list" id="reviewsList">
+                <!-- Gevuld door app.js -->
+            </div>
+
+            <!-- Lastige situatie (Mila): Melding wanneer reviewen (nog) niet mag -->
+            <div class="review-gate-notice" id="reviewGateNotice" style="display: none;" role="status">
+                <p id="reviewGateText"></p>
+                <button type="button" class="secondary-btn" id="reviewGateLoginBtn" style="display: none;">
+                    Inloggen om te kopen &amp; beoordelen →
+                </button>
+            </div>
+
+            <!-- Gewone situatie (Noah): Formulier alleen zichtbaar voor ingelogde kopers (max 1x) -->
+            <form class="review-form" id="reviewForm" style="display: none;">
+                <div class="review-form-top">
+                    <h4>Schrijf jouw beoordeling</h4>
+                    <span class="verified-buyer-pill">✓ Geverifieerde koper</span>
+                </div>
+
+                <div class="star-picker" id="starPicker" role="group" aria-label="Kies aantal sterren">
+                    <button type="button" class="star-btn active" data-value="1" aria-label="1 ster">⭐</button>
+                    <button type="button" class="star-btn active" data-value="2" aria-label="2 sterren">⭐</button>
+                    <button type="button" class="star-btn active" data-value="3" aria-label="3 sterren">⭐</button>
+                    <button type="button" class="star-btn active" data-value="4" aria-label="4 sterren">⭐</button>
+                    <button type="button" class="star-btn active" data-value="5" aria-label="5 sterren">⭐</button>
+                    <span class="star-label" id="starRatingText">5 van 5 sterren</span>
+                </div>
+                <input type="hidden" id="reviewRatingInput" value="5">
+
+                <label for="reviewAuthor">Naam bij jouw beoordeling</label>
+                <input type="text" id="reviewAuthor" placeholder="Bijv. Noah (VWO 5)" required>
+
+                <label for="reviewComment">Jouw ervaring met deze samenvatting</label>
+                <textarea id="reviewComment" placeholder="Was de uitleg duidelijk? Heb je een goed cijfer gehaald?" required></textarea>
+
+                <button type="submit" class="primary-btn review-submit-btn" id="reviewSubmitBtn">Geverifieerde review plaatsen →</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- =====================================
+     KLACHT & TERUGBETALING MELDEN MODAL (#reportModal)
+===================================== -->
+<div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+    <div class="modal-content">
+        <button class="close" onclick="closeReportModal()" type="button" aria-label="Meldvenster sluiten">✕</button>
+        <span class="tag">KWALITEIT &amp; GARANTIE 🛡️</span>
+        <h2 id="reportTitle">Probleem melden</h2>
+        <p id="reportProductInfo">Samenvatting: -</p>
+
+        <div class="policy-info-box">
+            <strong>Geld-terug beleid (binnen 7 dagen):</strong> Je krijgt 100% van je aankoopbedrag terug als de PDF technisch kapot is, over een verkeerd vak gaat of plagiaat is. Reactie binnen 24 uur via <strong>kwaliteit@studyswap.nl</strong>.
+        </div>
+
+        <form id="reportForm">
+            <label for="reportReason">Wat is er aan de hand?</label>
+            <select id="reportReason" required>
+                <option value="">Kies een reden...</option>
+                <option value="kapot">Bestand is technisch kapot (opent niet / lege pagina's)</option>
+                <option value="verkeerd_vak">Verkeerd vak of compleet andere inhoud (AI-fout)</option>
+                <option value="plagiaat">Kopie of plagiaat van een andere samenvatting</option>
+                <option value="overig">Overige vraag of opmerking</option>
+            </select>
+
+            <label for="reportDescription">Korte toelichting voor Chef Kwaliteit</label>
+            <textarea id="reportDescription" placeholder="Beschrijf kort wat er mis is met het bestand..." required></textarea>
+
+            <button type="submit" class="primary-btn submit-btn" id="reportSubmitBtn">Melding versturen →</button>
+        </form>
+    </div>
+</div>
+
+<!-- =====================================
+     LOGIN MODAL (#loginModal)
+===================================== -->
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-content">
+        <button class="close" onclick="closeLogin()" type="button" aria-label="Inlogvenster sluiten">✕</button>
+        <span class="tag" id="loginTag">WELKOM TERUG 💜</span>
+        <h2 id="loginTitle">Leuk dat je er weer bent!</h2>
+        <p id="loginSubtitle">Log in op je StudySwap-account om samenvattingen te kopen en na aankoop een geverifieerde review te plaatsen.</p>
+
+        <form id="loginForm">
+            <label for="loginEmail">E-mailadres</label>
+            <input type="email" id="loginEmail" name="email" placeholder="noah@school.nl" autocomplete="email" required>
+
+            <label for="loginPassword">Wachtwoord</label>
+            <input type="password" id="loginPassword" name="password" placeholder="Jouw wachtwoord" autocomplete="current-password" required>
+
+            <button type="submit" class="primary-btn submit-btn" id="loginSubmitBtn">Inloggen →</button>
+        </form>
+        <p class="login-register">
+            <span id="loginSwitchText">Nog geen account?</span>
+            <a href="#loginModal" id="toggleAuthMode">Maak een account aan</a>
+        </p>
+    </div>
+</div>
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <a href="#home" class="logo">
+                <span class="logo-icon">S</span>
+                <span>StudySwap</span>
+            </a>
+            <p>Samen slimmer studeren. Ontdek, deel en verkoop jouw samenvattingen met andere leerlingen.</p>
+        </div>
+        <div class="footer-links">
+            <h3>Ontdek</h3>
+            <a href="#home">Home</a>
+            <a href="#wat-is-het">Wat is het?</a>
+            <a href="#ontdekken">Marktplaats &amp; Vakken</a>
+        </div>
+        <div class="footer-links">
+            <h3>Kwaliteit &amp; Hulp</h3>
+            <a href="mailto:kwaliteit@studyswap.nl">kwaliteit@studyswap.nl</a>
+            <a href="#verdienmodellen">Verdienmodellen</a>
+            <button type="button" onclick="openSell()">Samenvatting plaatsen</button>
+        </div>
+        <div class="footer-links">
+            <h3>Mijn account</h3>
+            <button type="button" onclick="openLogin()">Inloggen / Registreren</button>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© <span id="currentYear"></span> StudySwap. Alle rechten voorbehouden.</p>
+        <p>Gemaakt om samen slimmer te studeren. 💜</p>
+    </div>
+</footer>
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+<script>
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+</script>
+<script src="app.js"></script>
+<script src="beheer.js"></script>
+<script src="test.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" async></script>
+</body>
+</html>ek, koop en verkoop samenvattingen op StudySwap. Deel je kennis en help andere leerlingen slimmer studeren.">
     <meta name="theme-color" content="#7950e8">
     <meta name="color-scheme" content="light">
     <link rel="stylesheet" href="style.css">
