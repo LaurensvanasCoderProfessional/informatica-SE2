@@ -12,6 +12,8 @@ console.assert(typeof renderReviews === "function", "❌ Reviewweergave bestaat 
 console.assert(typeof getReviewEligibility === "function", "❌ Review-verificatiefunctie bestaat niet");
 console.assert(typeof hasUserPurchasedProduct === "function", "❌ Aankoopcontrole bestaat niet");
 console.assert(typeof postSamenvattingRating === "function", "❌ API-koppeling POST /api/samenvattingen/{id}/ratings ontbreekt");
+console.assert(typeof openReportModal === "function", "❌ Meldpuntfunctie ontbreekt");
+console.assert(typeof postSamenvattingReport === "function", "❌ API-koppeling POST /api/samenvattingen/{id}/reports ontbreekt");
 
 console.assert(Array.isArray(products), "❌ Producten moeten een array zijn");
 console.assert(products.length > 0, "❌ Er zijn geen producten beschikbaar");
@@ -41,5 +43,7 @@ console.assert(document.getElementById("searchInput"), "❌ Zoekbalk ontbreekt (
 console.assert(document.getElementById("loginModal"), "❌ Loginvenster ontbreekt (#loginModal)");
 console.assert(document.getElementById("reviewForm"), "❌ Reviewformulier ontbreekt (#reviewForm)");
 console.assert(document.getElementById("reviewGateNotice"), "❌ Review-blokkeermelding ontbreekt (#reviewGateNotice)");
+console.assert(document.getElementById("reportModal"), "❌ Meldvenster ontbreekt (#reportModal)");
+console.assert(document.getElementById("reportForm"), "❌ Meldformulier ontbreekt (#reportForm)");
 
 console.log("StudySwap tests afgerond.");
