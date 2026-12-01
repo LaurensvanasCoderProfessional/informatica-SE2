@@ -60,7 +60,7 @@
         <div class="quality-guarantee" role="note">
             <span class="quality-guarantee-icon" aria-hidden="true">🛡️</span>
             <p>
-                <strong>100% Kwaliteitsgarantie:</strong> Elke samenvatting is AI-gecontroleerd vóór publicatie &amp; alleen kopers kunnen een beoordeling plaatsen.
+                <strong>100% Kwaliteitsgarantie:</strong> Elke samenvatting is AI-gecontroleerd vóór publicatie &amp; alleen geverifieerde kopers kunnen een beoordeling plaatsen.
             </p>
         </div>
     </div>
@@ -341,7 +341,7 @@
                 <!-- Gevuld door app.js -->
             </div>
 
-            <!-- Situatie 2: Melding wanneer reviewen (nog) niet mag -->
+            <!-- Lastige situatie (Mila): Melding wanneer reviewen (nog) niet mag -->
             <div class="review-gate-notice" id="reviewGateNotice" style="display: none;" role="status">
                 <p id="reviewGateText"></p>
                 <button type="button" class="secondary-btn" id="reviewGateLoginBtn" style="display: none;">
@@ -349,7 +349,7 @@
                 </button>
             </div>
 
-            <!-- Situatie 1: Formulier alleen zichtbaar voor ingelogde kopers (max 1x) -->
+            <!-- Gewone situatie (Noah): Formulier alleen zichtbaar voor ingelogde kopers (max 1x) -->
             <form class="review-form" id="reviewForm" style="display: none;">
                 <div class="review-form-top">
                     <h4>Schrijf jouw beoordeling</h4>
@@ -372,7 +372,7 @@
                 <label for="reviewComment">Jouw ervaring met deze samenvatting</label>
                 <textarea id="reviewComment" placeholder="Was de uitleg duidelijk? Heb je een goed cijfer gehaald?" required></textarea>
 
-                <button type="submit" class="primary-btn review-submit-btn">Geverifieerde review plaatsen →</button>
+                <button type="submit" class="primary-btn review-submit-btn" id="reviewSubmitBtn">Geverifieerde review plaatsen →</button>
             </form>
         </div>
     </div>
