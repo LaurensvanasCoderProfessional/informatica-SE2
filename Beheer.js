@@ -1,16 +1,21 @@
 /* =========================================
    STUDYSWAP - BEHEER
-   Productoverzicht, geverifieerde reviews en statistieken
+   Productoverzicht, geverifieerde reviews,
+   kwaliteitsmeldingen en statistieken
    ========================================= */
 
 function beheerOverzicht() {
     let producten = [];
+    let meldingen = [];
 
     try {
         const opgeslagen = localStorage.getItem("studyswap-products");
         producten = opgeslagen ? JSON.parse(opgeslagen) : (typeof products !== "undefined" ? products : []);
+
+        const opgeslagenMeldingen = localStorage.getItem("studyswap-reports");
+        meldingen = opgeslagenMeldingen ? JSON.parse(opgeslagenMeldingen) : [];
     } catch (error) {
-        console.error("StudySwap: Ongeldige productgegevens.", error);
+        console.error("StudySwap: Ongeldige product- of meldingsgegevens.", error);
         return;
     }
 
@@ -35,7 +40,7 @@ function beheerOverzicht() {
     }, 0);
 
     console.log(
-        "%c STUDYSWAP BEHEER",
+        "%c STUDYSWAP BEHEER & KWALITEIT",
         "background: #7950e8; color: white; font-size: 18px; font-weight: bold; padding: 10px 18px; border-radius: 8px;"
     );
 
@@ -43,8 +48,23 @@ function beheerOverzicht() {
         { Onderdeel: "Aantal producten", Waarde: totaalProducten },
         { Onderdeel: "Totale productwaarde", Waarde: "€ " + totaalPrijs.toFixed(2).replace(".", ",") },
         { Onderdeel: "Gemiddelde prijs", Waarde: "€ " + gemiddeldePrijs.toFixed(2).replace(".", ",") },
-        { Onderdeel: "Geverifieerde reviews", Waarde: totaalReviews }
+        { Onderdeel: "Geverifieerde reviews", Waarde: totaalReviews },
+        { Onderdeel: "Kwaliteitsmeldingen", Waarde: Array.isArray(meldingen) ? meldingen.length : 0 }
     ]);
+
+    if (Array.isArray(meldingen) && meldingen.length > 0) {
+        console.log("%c Binnengekomen kwaliteitsmeldingen (Chef Kwaliteit):", "font-weight: bold; color: #b45309;");
+        console.table(meldingen.map((m, i) => ({
+            Nr: i + 1,
+            Samenvatting: m.samenvattingNaam,
+            Koper: m.koperEmail,
+            Bedrag: "€ " + (Number(m.bedrag) || 0).toFixed(2).replace(".", ","),
+            Reden: m.reden,
+            Beleidsadvies: m.geldTerugAdvies,
+            Status: m.status,
+            Datum: m.datum
+        })));
+    }
 
     if (producten.length === 0) {
         console.warn("Er zijn nog geen samenvattingen toegevoegd.");
