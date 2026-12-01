@@ -3,7 +3,7 @@
 Welkom in de repository van team StudySwap! Wij bouwen hét platform waar leerlingen veilig samenvattingen kunnen kopen en verkopen, zonder risico op neppe reviews of slechte bestanden.
 
 ## Klantwens
-Scholieren (zoals brugklasser Casper) willen minder tijd kwijt zijn aan zelf samenvatten en betrouwbare samenvattingen van andere leerlingen kunnen kopen, beoordelen en zelf verkopen.
+Leerlingen op het Fioretti College willen minder tijd kwijt zijn aan zelf samenvatten en betrouwbare samenvattingen van medeleerlingen kunnen kopen, beoordelen en zelf verkopen.
 
 ## Zo open en gebruik je het product
 1. **Open de website:** Klik onderaan op de link bij **Open de demo**.
