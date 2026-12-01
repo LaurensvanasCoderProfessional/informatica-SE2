@@ -1,19 +1,19 @@
 # Team StudySwap 🎓
 
-Welkom in de repository van team StudySwap! Wij bouwen hét platform waar leerlingen veilig samenvattingen kunnen kopen en verkopen, zonder risico op neppe reviews of slechte bestanden.
+Welkom in de repository van team StudySwap! Wij bouwen hét platform waar leerlingen van het Fioretti College veilig samenvattingen kunnen kopen en verkopen, zonder risico op onbetrouwbare bestanden.
 
 ## Klantwens
-Leerlingen op het Fioretti College willen minder tijd kwijt zijn aan zelf samenvatten en betrouwbare samenvattingen van medeleerlingen kunnen kopen, beoordelen en zelf verkopen.
+Leerlingen willen minder tijd kwijt zijn aan zelf samenvatten en betrouwbare samenvattingen van medeleerlingen kunnen kopen, beoordelen en zelf verkopen.
 
 ## Zo open en gebruik je het product
-1. **Open de website:** Klik onderaan op de link bij **Open de demo**.
-2. **Bekijk het aanbod:** Filter op een vak en klik op een samenvatting (bijvoorbeeld *Biologie H1 t/m 4*) om de prijs en bestaande sterrenbeoordelingen te bekijken.
+1. **Open de website:** Klik onderaan op **Open de demo**.
+2. **Bekijk het aanbod:** Filter op een vak en klik op een samenvatting om de prijs en bestaande sterrenbeoordelingen te bekijken.
 3. **Test de geverifieerde review (belangrijkste functie):**
-   * *Zonder aankoop:* Open een samenvatting zonder in te loggen of te kopen. Je ziet dat het reviewformulier verborgen blijft.
-   * *Met aankoop:* Log in met een leerlingaccount (bijv. `noah@school.nl`), klik op **Nu kopen & downloaden** en geef daarna 1 tot 5 sterren. Je beoordeling verschijnt direct met het label **✓ Geverifieerde koper** en het gemiddelde wordt bijgewerkt.
+   * *Zonder aankoop:* Open een samenvatting zonder in te loggen of te kopen. Het reviewformulier blijft verborgen.
+   * *Met aankoop:* Log in met een leerlingaccount (bijv. `noah@school.nl`), klik op **Nu kopen & downloaden** en geef 1 tot 5 sterren. Je beoordeling verschijnt direct met **✓ Geverifieerde koper** en het gemiddelde wordt bijgewerkt.
 
 ## Hoofdissues
-* [Issue D: Klantvraag en ontwerp (Marketing)](https://github.com/LaurensvanasCoderProfessional/informatica-SE2/issues/NUMMER-D)
+* [Issue D: Klantvraag en ontwerp (Marketing)](https://github.com/LaurensvanasCoderProfessional/informatica-SE2/issues/27)
 * [Issue E: Integratie (Manager)](https://github.com/LaurensvanasCoderProfessional/informatica-SE2/issues/NUMMER-E)
 * [Issue I: Verbetering (Product)](https://github.com/LaurensvanasCoderProfessional/informatica-SE2/issues/NUMMER-I)
 * [Issue M: Test uitleggen (Kwaliteit)](https://github.com/LaurensvanasCoderProfessional/informatica-SE2/issues/NUMMER-M)
