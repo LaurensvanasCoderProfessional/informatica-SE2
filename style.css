@@ -884,7 +884,7 @@ main {
 }
 
 /* =========================================
-   MODALS, AI-CHECK & GEVERIFIEERDE REVIEWS
+   MODALS, AI-CHECK, MELDPUNT & REVIEWS
 ========================================= */
 
 .modal {
@@ -963,6 +963,7 @@ main {
 
 #sellForm,
 #loginForm,
+#reportForm,
 .review-form {
   display: flex;
   flex-direction: column;
@@ -970,6 +971,7 @@ main {
 
 #sellForm label,
 #loginForm label,
+#reportForm label,
 .review-form label {
   color: var(--text);
   font-size: 13px;
@@ -981,6 +983,8 @@ main {
 #sellForm select,
 #sellForm textarea,
 #loginForm input,
+#reportForm select,
+#reportForm textarea,
 .review-form input,
 .review-form textarea {
   width: 100%;
@@ -998,6 +1002,8 @@ main {
 #sellForm select:focus,
 #sellForm textarea:focus,
 #loginForm input:focus,
+#reportForm select:focus,
+#reportForm textarea:focus,
 .review-form input:focus,
 .review-form textarea:focus {
   border-color: var(--purple);
@@ -1005,7 +1011,8 @@ main {
   box-shadow: 0 0 0 3px rgba(121, 80, 232, 0.14);
 }
 
-#sellForm textarea {
+#sellForm textarea,
+#reportForm textarea {
   min-height: 80px;
   resize: vertical;
 }
@@ -1039,6 +1046,17 @@ main {
   color: #991b1b;
 }
 
+.policy-info-box {
+  background: var(--light-purple);
+  border: 1px solid var(--lavender);
+  border-radius: 11px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: var(--text);
+  line-height: 1.45;
+  margin-bottom: 6px;
+}
+
 .submit-btn {
   width: 100%;
   margin-top: 18px;
@@ -1070,6 +1088,37 @@ main {
   border: 1px solid var(--border);
   border-radius: 13px;
   padding: 14px 16px;
+}
+
+/* MELDPUNT KNOP ONDER PRODUCTBOX */
+
+.report-trigger-bar {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: #78350f;
+}
+
+.report-link-btn {
+  background: transparent;
+  border: none;
+  color: #b45309;
+  font-weight: 800;
+  font-size: 12.5px;
+  text-decoration: underline;
+  padding: 2px 4px;
+}
+
+.report-link-btn:hover {
+  color: #78350f;
 }
 
 /* REVIEWS SECTIE IN PRODUCT MODAL */
