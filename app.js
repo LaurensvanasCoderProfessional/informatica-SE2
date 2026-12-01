@@ -1,8 +1,7 @@
 /* =========================================
    STUDYSWAP - APP.JS
-   Marktplaats, PDF-kwaliteitscontrole &
-   Geverifieerd Reviewsysteem gekoppeld aan
-   POST /api/samenvattingen/{id}/ratings
+   Marktplaats, PDF-kwaliteitscontrole,
+   Geverifieerde Reviews & Kwaliteitsmeldpunt
    ========================================= */
 
 const subjectIcons = {
@@ -285,10 +284,11 @@ let products = [
 let selectedCategory = "Alles";
 let currentUser = null; // { name: "Noah", email: "noah@school.nl" }
 let userPurchases = {}; // { "noah@school.nl": [1, 4] }
+let qualityReports = []; // Meldingen voor Chef Kwaliteit
 let activeProductId = null;
 
 /* =========================================
-   AANKOOP- & INLOGCONTROLE HELPERS
+   AANKOOP-, INLOG- & MELDINGEN-HELPERS
 ========================================= */
 
 function loadUserSession() {
@@ -308,6 +308,14 @@ function loadUserSession() {
                 userPurchases = parsedPurchases;
             }
         }
+
+        const savedReports = localStorage.getItem("studyswap-reports");
+        if (savedReports) {
+            const parsedReports = JSON.parse(savedReports);
+            if (Array.isArray(parsedReports)) {
+                qualityReports = parsedReports;
+            }
+        }
     } catch (error) {
         console.error("StudySwap: Gebruikerssessie kon niet worden geladen.", error);
     }
@@ -324,6 +332,14 @@ function saveUserSession() {
         localStorage.setItem("studyswap-purchases", JSON.stringify(userPurchases));
     } catch (error) {
         console.error("StudySwap: Gebruikerssessie opslaan mislukt.", error);
+    }
+}
+
+function saveQualityReports() {
+    try {
+        localStorage.setItem("studyswap-reports", JSON.stringify(qualityReports));
+    } catch (error) {
+        console.error("StudySwap: Kwaliteitsmeldingen opslaan mislukt.", error);
     }
 }
 
@@ -403,8 +419,7 @@ function getReviewEligibility(product) {
 }
 
 /* =========================================
-   API KOPPELING: POST /api/samenvattingen/{id}/ratings
-   (Ontworpen door Matthijs in C, gekoppeld door Siebe in F)
+   API KOPPELINGEN: RATINGS & KWALITEITSMELDINGEN
 ========================================= */
 
 async function postSamenvattingRating(samenvattingId, payload) {
@@ -480,6 +495,69 @@ async function postSamenvattingRating(samenvattingId, payload) {
 
     console.info(`POST ${endpoint} -> 201 Created`, res201);
     return res201;
+}
+
+async function postSamenvattingReport(samenvattingId, payload) {
+    const endpoint = `/api/samenvattingen/${samenvattingId}/reports`;
+    const product = products.find(item => String(item.id) === String(samenvattingId));
+
+    if (!product) {
+        return { ok: false, status: 404, endpoint, error: "Samenvatting niet gevonden." };
+    }
+
+    if (!currentUser || !currentUser.email || !hasUserPurchasedProduct(product.id)) {
+        return {
+            ok: false,
+            status: 403,
+            endpoint,
+            error: "Alleen ingelogde kopers kunnen een probleem met deze samenvatting melden."
+        };
+    }
+
+    const reason = String((payload && payload.reason) || "").trim();
+    const description = String((payload && payload.description) || "").trim();
+
+    if (!reason || !description) {
+        return { ok: false, status: 400, endpoint, error: "Kies een reden en geef een korte toelichting." };
+    }
+
+    const qualifiesForRefund = ["kapot", "verkeerd_vak", "plagiaat"].includes(reason);
+    const reasonLabels = {
+        kapot: "Bestand technisch kapot",
+        verkeerd_vak: "Verkeerd vak / AI-fout",
+        plagiaat: "Kopie / plagiaat",
+        overig: "Overige klacht"
+    };
+
+    const reportRecord = {
+        id: Date.now(),
+        samenvattingId: product.id,
+        samenvattingNaam: product.name || product.naam || "Onbekend",
+        koperEmail: currentUser.email,
+        bedrag: Number(product.price ?? product.prijs) || 0,
+        redenCode: reason,
+        reden: reasonLabels[reason] || reason,
+        toelichting: description,
+        geldTerugAdvies: qualifiesForRefund ? "100% Geld terug (binnen 7 dagen)" : "Beoordelen door Chef Kwaliteit",
+        status: "Open",
+        datum: new Date().toLocaleDateString("nl-NL", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        })
+    };
+
+    qualityReports.unshift(reportRecord);
+    saveQualityReports();
+
+    console.info(`POST ${endpoint} -> 201 Created (Kwaliteitsmelding)`, reportRecord);
+    return {
+        ok: true,
+        status: 201,
+        endpoint,
+        qualifiesForRefund,
+        data: reportRecord
+    };
 }
 
 /* =========================================
@@ -793,9 +871,14 @@ function renderReviews(product) {
 function updatePurchaseBoxUI(product) {
     const confirmBtn = document.getElementById("confirmBuyBtn");
     const subtext = document.getElementById("detailPriceSubtext");
+    const reportBar = document.getElementById("reportProblemBar");
     if (!confirmBtn) return;
 
     const alreadyBought = hasUserPurchasedProduct(product.id);
+
+    if (reportBar) {
+        reportBar.style.display = alreadyBought ? "flex" : "none";
+    }
 
     if (alreadyBought) {
         if (subtext) subtext.textContent = "Al gekocht met jouw account ✓ (directe PDF-download)";
@@ -868,6 +951,69 @@ function closeProductModal() {
     const modal = document.getElementById("productModal");
     if (modal) modal.style.display = "none";
     activeProductId = null;
+}
+
+/* =========================================
+   MELDPUNT VOOR KOPERS (KWALITEITSPROTOCOL)
+========================================= */
+
+function openReportModal() {
+    const product = products.find(item => String(item.id) === String(activeProductId));
+    if (!product) return;
+
+    const modal = document.getElementById("reportModal");
+    const infoEl = document.getElementById("reportProductInfo");
+
+    if (infoEl) {
+        const price = (Number(product.price ?? product.prijs) || 0).toFixed(2).replace(".", ",");
+        infoEl.textContent = `Samenvatting: ${product.name || product.naam} (€ ${price}) · Koper: ${currentUser ? currentUser.email : "-"}`;
+    }
+
+    if (modal) modal.style.display = "flex";
+}
+
+function closeReportModal() {
+    const modal = document.getElementById("reportModal");
+    if (modal) modal.style.display = "none";
+}
+
+function setupReportForm() {
+    const form = document.getElementById("reportForm");
+    if (!form) return;
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const product = products.find(item => String(item.id) === String(activeProductId));
+        if (!product) return;
+
+        const submitBtn = document.getElementById("reportSubmitBtn");
+        if (submitBtn) submitBtn.disabled = true;
+
+        const reason = document.getElementById("reportReason").value;
+        const description = document.getElementById("reportDescription").value.trim();
+
+        const response = await postSamenvattingReport(product.id, { reason, description });
+
+        if (submitBtn) submitBtn.disabled = false;
+
+        if (!response.ok) {
+            alert(response.error || "Melding kon niet worden verstuurd.");
+            return;
+        }
+
+        form.reset();
+        closeReportModal();
+
+        alert(
+            response.qualifiesForRefund
+                ? `🛡️ Melding ontvangen door Chef Kwaliteit!\n\n` +
+                  `Jouw melding valt onder ons 100% geld-terugbeleid (binnen 7 dagen na aankoop). ` +
+                  `We controleren het bestand binnen 24 uur en storten het aankoopbedrag terug via kwaliteit@studyswap.nl.`
+                : `📩 Melding ontvangen door Chef Kwaliteit!\n\n` +
+                  `We bekijken je bericht binnen 24 uur en sturen je een reactie via kwaliteit@studyswap.nl.`
+        );
+    });
 }
 
 function setupReviewForm() {
@@ -1234,6 +1380,7 @@ function setupModalClosing() {
 
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
+            closeReportModal();
             closeSell();
             closeLogin();
             closeProductModal();
@@ -1247,6 +1394,7 @@ function initializeStudySwap() {
     setupSearch();
     setupSellForm();
     setupReviewForm();
+    setupReportForm();
     setupLoginForm();
     setupModalClosing();
     renderProducts();
