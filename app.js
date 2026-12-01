@@ -1,7 +1,8 @@
 /* =========================================
    STUDYSWAP - APP.JS
    Marktplaats, PDF-kwaliteitscontrole &
-   Geverifieerd Reviewsysteem (inlog + aankoop + max 1 review)
+   Geverifieerd Reviewsysteem gekoppeld aan
+   POST /api/samenvattingen/{id}/ratings
    ========================================= */
 
 const subjectIcons = {
@@ -287,7 +288,7 @@ let userPurchases = {}; // { "noah@school.nl": [1, 4] }
 let activeProductId = null;
 
 /* =========================================
-   AANKOOP- & REVIEW-VERIFICATIE HELPERS
+   AANKOOP- & INLOGCONTROLE HELPERS
 ========================================= */
 
 function loadUserSession() {
@@ -369,6 +370,7 @@ function getReviewEligibility(product) {
     if (!currentUser || !currentUser.email) {
         return {
             allowed: false,
+            status: 401,
             reason: "not_logged_in",
             message: "🔒 Log eerst in en koop deze samenvatting om een geverifieerde beoordeling te plaatsen."
         };
@@ -377,6 +379,7 @@ function getReviewEligibility(product) {
     if (!hasUserPurchasedProduct(product.id)) {
         return {
             allowed: false,
+            status: 403,
             reason: "not_purchased",
             message: `🛒 Je hebt deze samenvatting nog niet gekocht met ${currentUser.email}. Koop hem eerst om een geverifieerde review achter te laten.`
         };
@@ -385,6 +388,7 @@ function getReviewEligibility(product) {
     if (hasUserAlreadyReviewed(product)) {
         return {
             allowed: false,
+            status: 409,
             reason: "already_reviewed",
             message: "✅ Je hebt al een geverifieerde beoordeling geplaatst voor deze samenvatting (max. 1 per koper)."
         };
@@ -392,9 +396,90 @@ function getReviewEligibility(product) {
 
     return {
         allowed: true,
+        status: 200,
         reason: "verified_buyer",
         message: ""
     };
+}
+
+/* =========================================
+   API KOPPELING: POST /api/samenvattingen/{id}/ratings
+   (Ontworpen door Matthijs in C, gekoppeld door Siebe in F)
+========================================= */
+
+async function postSamenvattingRating(samenvattingId, payload) {
+    const endpoint = `/api/samenvattingen/${samenvattingId}/ratings`;
+    const product = products.find(item => String(item.id) === String(samenvattingId));
+
+    if (!product) {
+        const res404 = { ok: false, status: 404, endpoint, error: "Samenvatting niet gevonden." };
+        console.warn(`POST ${endpoint} -> 404`, res404);
+        return res404;
+    }
+
+    const eligibility = getReviewEligibility(product);
+    if (!eligibility.allowed) {
+        const resDenied = {
+            ok: false,
+            status: eligibility.status,
+            endpoint,
+            error: eligibility.message
+        };
+        console.warn(`POST ${endpoint} -> ${eligibility.status}`, resDenied);
+        return resDenied;
+    }
+
+    const rating = Number(payload && payload.rating);
+    const author = String((payload && payload.author) || "").trim();
+    const comment = String((payload && payload.comment) || "").trim();
+
+    if (!Number.isInteger(rating) || rating < 1 || rating > 5 || !author || !comment) {
+        const res400 = {
+            ok: false,
+            status: 400,
+            endpoint,
+            error: "Ongeldige invoer: vul een naam, opmerking en 1 t/m 5 sterren in."
+        };
+        console.warn(`POST ${endpoint} -> 400`, res400);
+        return res400;
+    }
+
+    if (!Array.isArray(product.reviews)) {
+        product.reviews = [];
+    }
+
+    const today = new Date().toLocaleDateString("nl-NL", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    });
+
+    const newRatingRecord = {
+        id: Date.now(),
+        samenvattingId: product.id,
+        author: author,
+        reviewerEmail: currentUser.email.toLowerCase(),
+        rating: rating,
+        comment: comment,
+        date: today,
+        verified: true
+    };
+
+    product.reviews.unshift(newRatingRecord);
+    saveProducts();
+
+    const stats = getProductRatingStats(product);
+    const res201 = {
+        ok: true,
+        status: 201,
+        endpoint,
+        data: newRatingRecord,
+        averageRating: Number(stats.average.toFixed(1)),
+        totalRatings: stats.count
+    };
+
+    console.info(`POST ${endpoint} -> 201 Created`, res201);
+    return res201;
 }
 
 /* =========================================
@@ -604,7 +689,6 @@ function updateReviewFormVisibility(product) {
     const eligibility = getReviewEligibility(product);
 
     if (eligibility.allowed) {
-        // Situatie 1: Ingelogde koper zonder eerdere review -> toon formulier
         noticeBox.style.display = "none";
         form.style.display = "flex";
 
@@ -613,7 +697,6 @@ function updateReviewFormVisibility(product) {
             authorInput.value = currentUser.name;
         }
     } else {
-        // Situatie 2: Niet ingelogd, niet gekocht of al gereviewd -> verberg formulier
         form.style.display = "none";
         noticeBox.style.display = "flex";
         noticeBox.className = eligibility.reason === "already_reviewed"
@@ -816,49 +899,33 @@ function setupReviewForm() {
 
     if (!form) return;
 
-    form.addEventListener("submit", function (event) {
+    form.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         const product = products.find(item => String(item.id) === String(activeProductId));
         if (!product) return;
 
-        // Dubbele backend/client-side controle vóór opslaan
-        const eligibility = getReviewEligibility(product);
-        if (!eligibility.allowed) {
-            alert(eligibility.message);
-            updateReviewFormVisibility(product);
-            return;
-        }
+        const submitBtn = document.getElementById("reviewSubmitBtn");
+        if (submitBtn) submitBtn.disabled = true;
 
         const author = document.getElementById("reviewAuthor").value.trim();
         const comment = document.getElementById("reviewComment").value.trim();
         const rating = Math.min(5, Math.max(1, Number(ratingInput ? ratingInput.value : 5) || 5));
 
-        if (!author || !comment) {
-            alert("Vul je naam en een korte beoordeling in.");
+        const response = await postSamenvattingRating(product.id, {
+            author,
+            rating,
+            comment
+        });
+
+        if (submitBtn) submitBtn.disabled = false;
+
+        if (!response.ok) {
+            alert(response.error || "Beoordeling kon niet worden geplaatst.");
+            updateReviewFormVisibility(product);
             return;
         }
 
-        if (!Array.isArray(product.reviews)) {
-            product.reviews = [];
-        }
-
-        const today = new Date().toLocaleDateString("nl-NL", {
-            day: "numeric",
-            month: "short",
-            year: "numeric"
-        });
-
-        product.reviews.unshift({
-            author: author,
-            reviewerEmail: currentUser.email.toLowerCase(),
-            rating: rating,
-            comment: comment,
-            date: today,
-            verified: true
-        });
-
-        saveProducts();
         renderReviews(product);
         renderProducts();
 
@@ -1137,7 +1204,6 @@ function setupLoginForm() {
         form.reset();
         closeLogin();
 
-        // Als er een productvenster open staat, direct aankoop- en reviewstatus bijwerken
         if (activeProductId !== null) {
             const activeProduct = products.find(p => String(p.id) === String(activeProductId));
             if (activeProduct) {
