@@ -15,8 +15,8 @@ Leerlingen willen minder tijd kwijt zijn aan zelf samenvatten en betrouwbare sam
 ## Hoofdissues
 * [Issue D: Klantvraag en ontwerp (Marketing)](https://github.com/LaurensvanasCoderProfessional/informatica-SE2/issues/27)
 * [Issue E: Integratie (Manager)](https://github.com/LaurensvanasCoderProfessional/informatica-SE2/issues/30)
-* [Issue I: Verbetering (Product)](https://github.com/LaurensvanasCoderProfessional/informatica-SE2/issues/NUMMER-I)
-* [Issue M: Test uitleggen (Kwaliteit)](https://github.com/LaurensvanasCoderProfessional/informatica-SE2/issues/32]
+* [Issue I: Verbetering (Product)](https://github.com/LaurensvanasCoderProfessional/informatica-SE2/issues/31)
+* [Issue M: Uitleg en samenwerking (Kwaliteit)](https://github.com/LaurensvanasCoderProfessional/informatica-SE2/issues/32)
 
 ## Code en demo
 * [Broncode bekijken](https://github.com/LaurensvanasCoderProfessional/informatica-SE2)
